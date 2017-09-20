@@ -1,3 +1,11 @@
+# Strategies
+
+## Smalltalk DSL
+The advantage of this method is that all work is done in a Smalltalk image, with all the normal advantages
+
+## Template
+The advantage is that you can use standard web dev tools (e.g. Dreamweaver). This is probably more important when you have a team where different members have coding vs. web design responsibilities
+
 # Generation DSL
 
 `ZnHtmlOutputStream` comes standard with Pharo:
