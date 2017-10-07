@@ -1,1 +1,1 @@
-Welcome to the pharo wiki!
+There is already a [Pharo wiki](https://github.com/pharo-project/pharo/tree/master/wiki), but I needed something more like a personal notebook so that I could jot down important things I want to remember without the additional considerations of writing them to be easily understood by others and to fit within an existing structure. Of course, anyone is welcome to move content wherever they deem it helpful, and I will try to do the same.
