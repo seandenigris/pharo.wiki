@@ -1,0 +1,1 @@
+* Equality/Hashing - http://smalltalkhub.com/#!/~CAR/ReusableBricks/packages/Equals via Noury
