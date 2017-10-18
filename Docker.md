@@ -1,0 +1,1 @@
+[Image from Herby Vojčík](https://hub.docker.com/r/herbysk/pharo/)
