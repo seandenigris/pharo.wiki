@@ -1,6 +1,6 @@
 To load the latest Bloc and cool stuff from feenk on top:
 
-1. If using shared repos, sync all local clones below
+1. If using shared repos, sync all local clones below, or DoIt: `IceRepository shareRepositoriesBetweenImages: false`
 2. DoIt:
 ```smalltalk
 Metacello new
