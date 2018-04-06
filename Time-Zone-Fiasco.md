@@ -10,7 +10,7 @@ There is a very annoying gotcha which comes up from time to time on the MLs. The
 
 ## Libraries to Research
 - Chalten
-- sqs TimezoneDatabse
+- [TimezoneDatabse](http://www.squeaksource.com/TimeZoneDatabase.html)
 - Chronos (http://chronos-st.blogspot.com & http://www.chronos-st.org/)
 - Thread re Chalten vs Chronos - http://forum.world.st/The-Timing-of-Time-tt48793.html
 
