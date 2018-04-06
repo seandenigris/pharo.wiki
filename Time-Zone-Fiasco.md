@@ -20,6 +20,8 @@ There is a very annoying gotcha which comes up from time to time on the MLs. The
 - http://forum.world.st/About-the-new-Date-tt4356246.html
 - http://forum.world.st/Problem-with-Date-comparing-summer-time-CEST-tt4653354.html
 - http://forum.world.st/Creating-Dates-before-after-Daylight-Saving-Time-change-tt4939975.html
+- http://forum.world.st/Deactivated-Locale-Still-Sets-TimeZone-tt4914754.html
+- http://forum.world.st/Fwd-A-UTC-based-implementation-of-DateAndTime-tt4774975.html
 - Re timezone handling in general
   - http://forum.world.st/Time-Zone-Point-of-Curiosity-tt89773.html
   - http://forum.world.st/Working-with-timezones-tt4767466.html
