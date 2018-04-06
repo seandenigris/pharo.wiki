@@ -8,4 +8,21 @@ There is a very annoying gotcha which comes up from time to time on the MLs. The
 - `LocalTimeZone`'s offset is hardcoded in practice because it it calculated in a primitive
 - `DateAndTime class>>#localOffset:` is set at every image startup and there's no way to disable it other than removing Locale from the startup list
 
+## Libraries to Research
+- Chalten
+- sqs TimezoneDatabse
+- Chronos (http://chronos-st.blogspot.com & http://www.chronos-st.org/)
+
+
+## Bug Reports
+- http://forum.world.st/Timezone-offset-in-Date-why-tt4830101.html
+- http://forum.world.st/DateAndTime-offset-just-bit-me-tt4938463.html
+- http://forum.world.st/About-the-new-Date-tt4356246.html
+- http://forum.world.st/Problem-with-Date-comparing-summer-time-CEST-tt4653354.html
+- http://forum.world.st/Creating-Dates-before-after-Daylight-Saving-Time-change-tt4939975.html
+- Re timezone handling in general
+  - http://forum.world.st/Time-Zone-Point-of-Curiosity-tt89773.html
+  - http://forum.world.st/Working-with-timezones-tt4767466.html
+  - http://forum.world.st/Discovering-the-Local-Time-Zone-Why-It-s-a-Hard-Problem-tt46478.html
+
 1. https://stackoverflow.com/questions/2532729/daylight-saving-time-and-time-zone-best-practices
