@@ -8,6 +8,16 @@ There is a very annoying gotcha which comes up from time to time on the MLs. The
 - `LocalTimeZone`'s offset is hardcoded in practice because it it calculated in a primitive
 - `DateAndTime class>>#localOffset:` is set at every image startup and there's no way to disable it other than removing Locale from the startup list
 
+## Workarounds
+If you've used the wonderful Magritte library to describe your objects, you can convert dates to UTC with the following:
+```smalltalk
+"Cache description building, which can be slooooow"
+dateDescs := aCollection first magritteDescription select: [ :e | e isKindOf: MADateAndTimeDescription ].
+aCollection do: [ :e |
+	dateDescs do: [ :d |
+		(d read: e) ifNotNil: [ :val | e write: val translateToUTC using: d ] ] ].
+```
+
 ## Libraries to Research
 - Chalten
 - [TimezoneDatabase](http://www.squeaksource.com/TimeZoneDatabase.html)
