@@ -15,7 +15,7 @@ This looks like the first choice for most situations
 >        `ProxyPipeline command: '/bin/sleep 10'`
 
 ## Total Control
-For example, if you need/want to do your own argument parsing, see [pipeableosprocess---the-long-way](PipeableOSProcess - The Long Way)
+For example, if you need/want to do your own argument parsing, see [PipeableOSProcess - The Long Way](pipeableosprocess---the-long-way)
 
 ### Other (Worse) Solutions
 
@@ -56,7 +56,7 @@ variables yourself.
 This gives you total control (at the obvious cost of LOC!). Reasons you may want to use this:
 
 - If you need/want to do your own argument parsing (e.g. a path with "can't" in it can get complicated to escape for both Smalltalk and the shell (i.e., `can\''t`)
-- If you need/want the pid of a (esp. long-running) child process. See [PIDs](#PIDs)
+- If you need/want the pid of a (esp. long-running) child process. See [PIDs](#pids)
 
 ```smalltalk
 	env := CommandShell new environment.
