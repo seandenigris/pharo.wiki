@@ -15,7 +15,7 @@ This looks like the first choice for most situations
 >        `ProxyPipeline command: '/bin/sleep 10'`
 
 ## Total Control
-For example, if you need/want to do your own argument parsing, see [PipeableOSProcess - The Long Way](pipeableosprocess---the-long-way)
+For example, if you need/want to do your own argument parsing, see [PipeableOSProcess - The Long Way](#pipeableosprocess---the-long-way)
 
 ### Other (Worse) Solutions
 
