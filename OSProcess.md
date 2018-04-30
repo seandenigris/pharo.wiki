@@ -5,14 +5,21 @@ Interesting ML Threads:
 - [ENV Variables](http://forum.world.st/OSProcess-PATH-tp3603346.html)
 
 ## PIDs
-Sometimes you need to know the pid of a long-running process. Let's say we want to run Jenkins via the following command: `aString := '/usr/bin/java -jar "/path/to/jenkins.war'`. The problem with the standard `p := PipeableOSProcess command: '` idiom is that `p` is a *shell* process that launched `java`, not the `java` process itself.
+Sometimes you need to know the pid of a long-running process. Let's say we want to run Jenkins. The problem with the standard idiom:
+```smalltalk
+aString := '/usr/bin/java -jar "/path/to/jenkins.war'.
+p := PipeableOSProcess command: aString.
+```
+is that `p` is a *shell* process that launched `java`, not the `java` process itself.
 
 ### Solutions
 
 ## `ProxyPipeline` (via David T. Lewis)
 This looks like the first choice for most situations 
 > CommandShell itself uses a ProxyPipeline to represent one or more process proxies from a command line, so you can use that class directly to evaluate a command line: 
->        `ProxyPipeline command: '/bin/sleep 10'`
+```smalltalk
+ProxyPipeline command: '/bin/sleep 10'
+```
 
 ## Total Control
 For example, if you need/want to do your own argument parsing, see [PipeableOSProcess - The Long Way](#pipeableosprocess---the-long-way)
