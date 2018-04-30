@@ -69,11 +69,8 @@ This gives you total control (at the obvious cost of LOC!). Reasons you may want
 	env := CommandShell new environment.
 	pwd := '/'.
 	args := Array
-		with: '-DJENKINS_HOME=/path with spaces/.jenkins'
 		with: '-jar'
-		with: '/path/with/another space/jenkins.war'
-		with: '--httpPort=####'
-		with: '--ajp13Port=####'.
+		with: '/path/with/another space/jenkins.war'.
 	desc := Array with: nil with: nil with: nil.
 	p := PipeableOSProcess
 		new: '/usr/bin/java'
