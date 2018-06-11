@@ -4,7 +4,11 @@
 - [Possible stacks e.g. monit, supervisord](http://forum.world.st/Ci-automated-deploy-of-seaside-to-Digital-Ocean-tp5076408.html)
 
 ## Login
-  - [OpenID (by Philippe Marschall)](http://www.squeaksource.com/openid.html)
+- [OpenID (by Philippe Marschall)](http://www.squeaksource.com/openid.html)
+- [HPI Tutorial - "Tasks and Sessions"](http://www.hpi.uni-potsdam.de/hirschfeld/seaside/tutorial)
+- [SmallReddit Example App by Ramon Leon](http://www.squeaksource.com/SmallReddit.html)
+- http://smalltalkhub.com/#!/~sergio101/TF-Login
+- https://github.com/DuneSt/Heimdall
 
 ### Pattern [from Michael Gorsuch](http://forum.world.st/Login-process-tp92251p92254.html)
 > I have been building my sites with a subclass of WATask as the root 
@@ -33,5 +37,6 @@
 > there is an extension to it that enables authentication from some 
 > external table. (I think the package is called Pier-ExternalValidation)
 
-## HPI Tutorial
-See "Tasks and Sessions" in http://www.hpi.uni-potsdam.de/hirschfeld/seaside/tutorial
+## Resources
+- http://onsmalltalk.com/seaside
+- http://onsmalltalk.com/using-magritte-with-seaside
