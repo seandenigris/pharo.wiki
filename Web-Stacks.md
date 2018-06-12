@@ -7,7 +7,7 @@
 - [OpenID (by Philippe Marschall)](http://www.squeaksource.com/openid.html)
 - [HPI Tutorial - "Tasks and Sessions"](http://www.hpi.uni-potsdam.de/hirschfeld/seaside/tutorial)
 - [SmallReddit Example App by Ramon Leon](http://www.squeaksource.com/SmallReddit.html)
-- http://smalltalkhub.com/#!/~sergio101/TF-Login
+- https://github.com/seandenigris/TF-Login
 - https://github.com/DuneSt/Heimdall
 
 ### Pattern [from Michael Gorsuch](http://forum.world.st/Login-process-tp92251p92254.html)
@@ -36,6 +36,9 @@
 > Pier has a security system which is based upon an internal list, and 
 > there is an extension to it that enables authentication from some 
 > external table. (I think the package is called Pier-ExternalValidation)
+
+## JS
+- [Callbacks to seaside](http://smalltalkhub.com/#!/~JohanBrichau/SeasideGoogleMapsV3)
 
 ## Resources
 - http://onsmalltalk.com/seaside
