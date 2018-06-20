@@ -26,6 +26,10 @@ materializer
 	toClass: pointClass.
 ```
 
+## Misc
+
+- User report: https://gist.github.com/dassi/9da1aa153635f3df99643149d111021f
+
 # STON
 IMHO the main difference with Fuel is that you trade efficiency (plain text vs. binary) for flexibility (portable to Amber, human-readable). 
 ```smalltalk
