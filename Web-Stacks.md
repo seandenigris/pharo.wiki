@@ -3,6 +3,7 @@
 
 - [Possible stacks e.g. monit, supervisord](http://forum.world.st/Ci-automated-deploy-of-seaside-to-Digital-Ocean-tp5076408.html)
 - [Ramon Leon's Ubuntu Setup](http://onsmalltalk.com/scaling-seaside-redux-enter-the-penguin)
+- [Discussion re Docker and other](http://forum.world.st/Microservices-using-Pharo-tp5080515.html)
 
 ## Login
 - [OpenID (by Philippe Marschall)](http://www.squeaksource.com/openid.html)
