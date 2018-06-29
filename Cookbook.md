@@ -1,0 +1,1 @@
+- [Why does my image take so long to load?](http://forum.world.st/WorkingSession-log-tp4957187.html)
