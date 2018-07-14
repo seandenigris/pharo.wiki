@@ -6,7 +6,8 @@
 - [Discussion re Docker and other](http://forum.world.st/Microservices-using-Pharo-tp5080515.html)
 
 ## Bootstrap
-As (hopefully by the time you read this) clarified [on the ML](http://forum.world.st/Bootstrap-project-for-Seaside-with-separated-Magritte-support-in-a-new-project-BootstrapMagritte-on-b-tp4735585.html), the canonical repo is now https://github.com/astares/Seaside-Bootstrap.
+- Standalone: As (hopefully by the time you read this) clarified [on the ML](http://forum.world.st/Bootstrap-project-for-Seaside-with-separated-Magritte-support-in-a-new-project-BootstrapMagritte-on-b-tp4735585.html), the canonical repo is now https://github.com/astares/Seaside-Bootstrap.
+- [Willow](https://github.com/ba-st/Willow) has Bootstrap support built in
 
 ## Login
 - [OpenID (by Philippe Marschall)](http://www.squeaksource.com/openid.html)
