@@ -5,6 +5,9 @@
 - [Ramon Leon's Ubuntu Setup](http://onsmalltalk.com/scaling-seaside-redux-enter-the-penguin)
 - [Discussion re Docker and other](http://forum.world.st/Microservices-using-Pharo-tp5080515.html)
 
+## Bootstrap
+As (hopefully by the time you read this) clarified [on the ML](http://forum.world.st/Bootstrap-project-for-Seaside-with-separated-Magritte-support-in-a-new-project-BootstrapMagritte-on-b-tp4735585.html), the canonical repo is now https://github.com/astares/Seaside-Bootstrap.
+
 ## Login
 - [OpenID (by Philippe Marschall)](http://www.squeaksource.com/openid.html)
 - [HPI Tutorial - "Tasks and Sessions"](http://www.hpi.uni-potsdam.de/hirschfeld/seaside/tutorial)
