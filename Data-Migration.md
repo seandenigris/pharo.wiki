@@ -38,3 +38,9 @@ FileLocator home / 'my_file.ston' writeStreamDo: [ :s | STON put: myData onStrea
 "Re-materialize"
 FileLocator home / 'my_file.ston' readStreamDo: [ :s | STON fromStream: s ].
 ```
+
+### SortedCollection Bug?
+This was [reported on the dev list](http://forum.world.st/STON-SortedCollection-Bug-tt4967138.html). The workaround was to define #<= on the element class to allow materialization, and then reset the sort block:
+```smalltalk
+aSortedCollection sortBlock: [ :a :b | a start < b start ]
+```
