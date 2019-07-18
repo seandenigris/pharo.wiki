@@ -4,5 +4,9 @@
 - [gtoolkit](https://github.com/seandenigris/gtoolkit/wiki)
 - [Calypso](https://github.com/seandenigris/Calypso/wiki)
 
+## Logging
+- Beacon
+- [TinyLogger](https://github.com/jecisc/TinyLogger) - simple logging
+
 ## Cool (Misc.)
 * Equality/Hashing - http://smalltalkhub.com/#!/~CAR/ReusableBricks/packages/Equals via Noury
