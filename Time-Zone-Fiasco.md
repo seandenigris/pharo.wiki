@@ -9,6 +9,8 @@ There is a very annoying gotcha which comes up from time to time on the MLs. The
 - `DateAndTime class>>#localOffset:` is set at every image startup and there's no way to disable it other than removing Locale from the startup list
 
 ## Workarounds
+
+### Magritte
 If you've used the wonderful Magritte library to describe your objects, you can convert dates to UTC with the following:
 ```smalltalk
 "Cache description building, which can be slooooow"
@@ -17,6 +19,9 @@ aCollection do: [ :e |
 	dateDescs do: [ :d |
 		(d read: e) ifNotNil: [ :val | e write: val translateToUTC using: d ] ] ].
 ```
+
+### Other
+- Setting timezone to UTC: You can't just set the timezone to UTC, because then e.g. `DateAndTime now` will be off by `offset` hours. Apparently the primitive already takes the offset into account.
 
 ## Libraries to Research
 - Chalten
