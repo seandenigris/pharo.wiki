@@ -3,6 +3,7 @@
 1. [Databases](#Databases)
 1. [Data Migration](#Data-Migration)
 1. [Email Addresses](#Email-Addresses)
+1. [Encryption](#Encryption)
 1. [Epicea](#Epicea)
 1. [JSON APIs](#JSON-APIs)
 1. [Underscore Assignment](#Underscore-Assignment)
@@ -70,6 +71,26 @@ There is no domain object, but there is the ability to parse a string list of ad
 ```smalltalk
 MailAddressParser addressesIn: aString
 ```
+
+# Encryption
+## Libraries
+
+- [PasswordCrypt](https://github.com/PierceNg/PasswordCrypt) - A Pharo Smalltalk FFI to sha-crypt for SHA-256/512-based password hashing.
+
+## Blog Posts
+
+- http://80738163270632.blogspot.com/2014/03/application-security-presentation.html
+
+## ML Threads
+
+- http://forum.world.st/Data-Encryption-tt4935052.html
+- http://forum.world.st/Off-the-shelf-authentication-tt4925432.html
+- http://forum.world.st/Validate-password-with-PBKDF2-tt4952973.html
+- http://forum.world.st/Cryptography-packages-tt4915041.html
+- http://forum.world.st/Useful-tools-tt4799187.html
+- http://forum.world.st/Way-to-embed-efficiently-data-tt4786769.html
+- http://forum.world.st/How-to-encrypt-a-stream-tt4762022.html
+- http://forum.world.st/ANN-Application-Security-for-your-domains-tt4751274.html
 
 # Epicea
 Currently the UI lacks the ability to search multiple packages at once. Therefore, [Pharo Enhancements](https://github.com/seandenigris/Pharo-Enhancements) has a little utility method: `EpCodeChange allAffectingPackagesNamed: [ :e | e beginsWith: 'Magritte' ]`. See the method comment for more info.
