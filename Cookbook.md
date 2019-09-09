@@ -1,5 +1,6 @@
 # TOC
 
+1. [AST](#AST)
 1. [Databases](#Databases)
 1. [Data Migration](#Data-Migration)
 1. [Docker](#Docker)
@@ -13,6 +14,18 @@
 1. [Wikis (Other of Mine)](#Wikis-other-of-mine)
 1. [Underscore Assignment](#Underscore-Assignment)
 1. [Zinc](#Zinc)
+
+# AST
+
+## Method Generation Modification
+
+### Usage Examples
+
+- Format source: `(RBParser parseMethod: source) formattedCode`
+
+### Users
+- `MAElementDescription>>#addTo:as:` in Magritte-Developer
+- `ConfigurationOf class>>#createBaselineFrom:` in DeNigrisPreferences
 
 # Databases
 
