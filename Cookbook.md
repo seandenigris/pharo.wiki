@@ -6,6 +6,7 @@
 1. [Email Addresses](#Email-Addresses)
 1. [Encryption](#Encryption)
 1. [Epicea](#Epicea)
+
 1. [JSON APIs](#JSON-APIs)
 1. [Underscore Assignment](#Underscore-Assignment)
 1. [Zinc](#Zinc)
@@ -98,6 +99,31 @@ MailAddressParser addressesIn: aString
 
 # Epicea
 Currently the UI lacks the ability to search multiple packages at once. Therefore, [Pharo Enhancements](https://github.com/seandenigris/Pharo-Enhancements) has a little utility method: `EpCodeChange allAffectingPackagesNamed: [ :e | e beginsWith: 'Magritte' ]`. See the method comment for more info.
+
+# Graphics
+
+## Cutting Edge Experiments
+
+To load the latest Bloc and cool stuff from feenk on top:
+
+1. If using shared repos, sync all local clones below, or DoIt: `IceRepository shareRepositoriesBetweenImages: false`
+2. DoIt:
+```smalltalk
+Metacello new
+   baseline: 'GToolkit';
+   repository: 'github://feenkcom/gtoolkit/src';
+   load.
+
+Metacello new
+   baseline: 'Bloc';
+   repository: 'github://pharo-graphics/Bloc/src';
+   load: #core.
+
+Metacello new
+   baseline: 'BlocTutorials';
+   repository: 'github://pharo-graphics/Tutorials/src';
+   load
+```
 
 # JSON APIs
 - Here's [a good ML thread on the topic](http://forum.world.st/Best-Practices-for-Adapting-JSON-based-APIs-tp5103452.html)
