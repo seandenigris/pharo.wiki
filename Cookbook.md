@@ -7,8 +7,10 @@
 1. [Encryption](#Encryption)
 1. [Epicea](#Epicea)
 1. [Graphics](#Graphics)
-1. [HTML Import/Export](#HTML Import/Export)
+1. [HTML Import/Export](#HTML-Import/Export)
 1. [JSON APIs](#JSON-APIs)
+1. [Libraries of Interest](#Libraries-of-Interest)
+1. [Wikis (Other of Mine)](#Wikis-other-of-mine)
 1. [Underscore Assignment](#Underscore-Assignment)
 1. [Zinc](#Zinc)
 
@@ -156,6 +158,20 @@ Can we write simple glue code (e.g. a visitor) to generate ZnHtmlOutputStream DS
 # JSON APIs
 - Here's [a good ML thread on the topic](http://forum.world.st/Best-Practices-for-Adapting-JSON-based-APIs-tp5103452.html)
 
+# Libraries of Interest
+
+## Logging
+- Beacon
+- [TinyLogger](https://github.com/jecisc/TinyLogger) - simple logging
+
+## Object Graph Traversal
+- [DeepTraverser](https://github.com/pharo-contributions/DeepTraverser)
+- [ObjectTravel](https://github.com/pharo-ide/ObjectTravel) - lower level?
+- [TreeQuery](https://github.com/juliendelplanque/TreeQuery) - not sure how applies exactly, but suggested by @CyrilFercilot
+
+## Cool (Misc.)
+* Equality/Hashing - http://smalltalkhub.com/#!/~CAR/ReusableBricks/packages/Equals via Noury
+
 # Underscore Assignment
 
 Pharo 2 or earlier must be used because [it seems this capability was removed in Pharo 3.0](https://pharo.fogbugz.com/f/cases/10376/). Here is an example:
@@ -171,6 +187,12 @@ change execute
 ```
 
 This was originally explained in the Pharo CollaborActive book, which has moved to [here](http://pharo.gemtalksystems.com/book). The original URL, http://book.pharo-project.org, doesn't seem to exist or be navigable via [the internet archive](https://wayback.archive.org/web/20130403003537/http://book.pharo-project.org/)
+
+## Wikis (Other of Mine)
+
+- [Magritte3](https://github.com/seandenigris/Magritte3/wiki)
+- [gtoolkit](https://github.com/seandenigris/gtoolkit/wiki)
+- [Calypso](https://github.com/seandenigris/Calypso/wiki)
 
 # Zinc
 
