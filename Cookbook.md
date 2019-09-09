@@ -11,6 +11,7 @@
 1. [HTML Import/Export](#HTML-Import/Export)
 1. [JSON APIs](#JSON-APIs)
 1. [Libraries of Interest](#Libraries-of-Interest)
+1. [PDFs](#PDFs)
 1. [Processes, External](#Processes-External)
 1. [Wikis (Other of Mine)](#Wikis-other-of-mine)
 1. [Underscore Assignment](#Underscore-Assignment)
@@ -185,6 +186,15 @@ Can we write simple glue code (e.g. a visitor) to generate ZnHtmlOutputStream DS
 
 ## Cool (Misc.)
 * Equality/Hashing - http://smalltalkhub.com/#!/~CAR/ReusableBricks/packages/Equals via Noury
+
+# PDFs
+
+External Libraries [1]:
+* http://www.unixuser.org/~euske/python/pdfminer/
+* https://github.com/zejn/pypdf2xml
+* pdf2xml (also Python) is slightly quicker than pypdf2xml but doesn’t handle Type 2 fonts properly.
+
+1. http://forum.world.st/LiteratureResearcher-where-graphs-PDFs-and-BibTex-happily-live-together-tp5005883p5012110.html
 
 # Processes, External
 
