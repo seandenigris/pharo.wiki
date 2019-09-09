@@ -1,10 +1,20 @@
-- [Why does my image take so long to load?](http://forum.world.st/WorkingSession-log-tp4957187.html)
+#TOC
 
-# Epicea
-Currently the UI lacks the ability to search multiple packages at once. Therefore, [Pharo Enhancements](https://github.com/seandenigris/Pharo-Enhancements) has a little utility method: `EpCodeChange allAffectingPackagesNamed: [ :e | e beginsWith: 'Magritte' ]`. See the method comment for more info.
+1. [Databases](#Databases)
+1. [Data Migration](#Data-Migration)
+1. [Email Addresses](#Email-Addresses)
+1. [Epicea](#Epicea)
+1. [JSON APIs](#JSON-APIs)
 
-# JSON APIs
-- Here's [a good ML thread on the topic](http://forum.world.st/Best-Practices-for-Adapting-JSON-based-APIs-tp5103452.html)
+
+# Databases
+
+> there are various options. file-based: SQLite via UDBC or Garage, Unqlite via punqlite. UDBC/Garage are for SQL DBMS, also supporting PostgreSQL, MySQL, ... sven wrote a PostgreSQL wire protocol implementation called P3. Glorp which is an ORM works over some of these.
+voyage is an OO persistence API. its main backend is mongodb, although i think there is at least one other. - Pierce Ng via Discord #learning-help 10/8/2017
+
+> Let's not forget Gemstone, which is commercial, but free for some limited use. It has all advantages of OOP and Smalltalk, no ORM problems. You can write prepared queries in Smalltalk on Gemstone DB side, which can be optimized (to avoid large memory consumption on client side in Pharo). There is a tool GTConnector? for Pharo which looked nice in presentation. We used Gemstone in my previous job and it was most stable component of entire stack I believe. - David Bajger via Discord #learning-help 10/8/2017
+
+> For traditional multi-user ORM + SQL database I'd look at P3 from Sven for Postgres with GLORP… And I would probably generate GLORP descriptors from Magritte by default - Stephan Eggermont via Discord #learning-help 10/8/2017
 
 # Data Migration
 ## Fuel
@@ -54,17 +64,14 @@ This was [reported on the dev list](http://forum.world.st/STON-SortedCollection-
 aSortedCollection sortBlock: [ :a :b | a start < b start ]
 ```
 
-# Databases
-
-> there are various options. file-based: SQLite via UDBC or Garage, Unqlite via punqlite. UDBC/Garage are for SQL DBMS, also supporting PostgreSQL, MySQL, ... sven wrote a PostgreSQL wire protocol implementation called P3. Glorp which is an ORM works over some of these.
-voyage is an OO persistence API. its main backend is mongodb, although i think there is at least one other. - Pierce Ng via Discord #learning-help 10/8/2017
-
-> Let's not forget Gemstone, which is commercial, but free for some limited use. It has all advantages of OOP and Smalltalk, no ORM problems. You can write prepared queries in Smalltalk on Gemstone DB side, which can be optimized (to avoid large memory consumption on client side in Pharo). There is a tool GTConnector? for Pharo which looked nice in presentation. We used Gemstone in my previous job and it was most stable component of entire stack I believe. - David Bajger via Discord #learning-help 10/8/2017
-
-> For traditional multi-user ORM + SQL database I'd look at P3 from Sven for Postgres with GLORP… And I would probably generate GLORP descriptors from Magritte by default - Stephan Eggermont via Discord #learning-help 10/8/2017
-
 # Email Addresses
 There is no domain object, but there is the ability to parse a string list of addresses into a collection of strings representing the individual addresses, like so:
 ```smalltalk
 MailAddressParser addressesIn: aString
 ```
+
+# Epicea
+Currently the UI lacks the ability to search multiple packages at once. Therefore, [Pharo Enhancements](https://github.com/seandenigris/Pharo-Enhancements) has a little utility method: `EpCodeChange allAffectingPackagesNamed: [ :e | e beginsWith: 'Magritte' ]`. See the method comment for more info.
+
+# JSON APIs
+- Here's [a good ML thread on the topic](http://forum.world.st/Best-Practices-for-Adapting-JSON-based-APIs-tp5103452.html)
