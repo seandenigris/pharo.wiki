@@ -68,6 +68,51 @@ materializer
 	toClass: pointClass.
 ```
 
+### Blocks (and Use by `SortedCollection`s)
+
+The cleanest and easiest way to serialize a `SortedCollection` is to:
+1. Use the default sorting behavior (i.e. `#<=`), which means `#sortBlock` will be nil.
+2. Implement `#<=` on the domain object elements.
+
+Otherwise, you may get an error like this (as [I reported on the Pharo ML](http://forum.world.st/Fuel-Error-in-Latest-Launcher-tp5080146.html)):
+```
+CompiledMethod(Object)>>errorSubscriptBounds: 
+CompiledMethod(Object)>>at: 
+InstructionStream>>interpretNextV3PlusClosureInstructionFor: 
+OpalEncoderForV3PlusClosures class>>interpretNextInstructionFor:in: 
+...
+```
+The issue is likely that you tried to serialize a block (often the `#sortBlock` of a `SortedCollection`). As [Mariano explains](http://forum.world.st/Fuel-transfer-from-Pharo-1-4-to-Pharo-6-1-tp5053401p5059816.html), "clean" blocks (which do not refer to objects outside their scope) are serializable, but with an important caveat:
+```
+Fuel does check if a closure is clean or not. If clean, it avoids serializing the whole stack. The way it does this is to simply clean the outerContext of the block to NOT have a sender. See methods CompiledMethod >> fuelAccept: 
+So..a clean closure would avoid serializing the sender and the sender of the sender and ... the whole stack. But... at the very least it does need to serialize the outerContext of that closure. That outerContext (even if the block is clean) has a reference to the method in which the closure was compiled... Do you  see how even a clean closure will still serialize ONE compiled method? (#deleteMe in this case). That is the method that could have changed bytecodes (remember that by default, Fuel does NOT fully serialize the methods if they are installed in classes...it will simply serialize the necessary information for looking it up at runtime) and that's where Fuel could bark even for clean closures.
+```
+Where the trouble comes is if the serialized method bytecodes have changed (e.g. when upgrading from 32-bit to 64-bit).
+
+[Mariano then describes a workaround](http://forum.world.st/Fuel-transfer-from-Pharo-1-4-to-Pharo-6-1-tp5053401p5053893.html):
+> The idea is: always keep the string version instVars and sixx/fuel ignore the block version. block version getter compiles from string if nil. 
+> I think you might have understood I use the same instVar and that sometimes I set a string and sometimes I set a closure. If that's the case, then yes, I ended up with 2 different instVars...
+
+> Example:
+Complete with pseudocode:
+```smalltalk
+FaAction class>>#fuelIgnoredInstanceVariableNames
+	^ #('actionBlock')
+
+
+FaPersistentObject subclass: #FaAction
+	instanceVariableNames: 'action actionBlock'
+	classVariableNames: ''
+	package: 'FA-Core'
+
+
+FaAction>>#actionBlock
+	^ actionBlock
+		ifNil: [ action isEmptyOrNil
+				ifTrue: [ nil ]
+				ifFalse: [actionBlock := self compile: action ] ]
+```
+
 ### Misc
 
 - User report: https://gist.github.com/dassi/9da1aa153635f3df99643149d111021f
