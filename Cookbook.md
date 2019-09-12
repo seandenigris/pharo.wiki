@@ -12,6 +12,7 @@
 1. [JSON APIs](#JSON-APIs)
 1. [Libraries of Interest](#Libraries-of-Interest)
 1. [PDFs](#PDFs)
+
 1. [Processes, External](#Processes-External)
 1. [Web Stacks](#Web-Stacks)
 1. [Wikis (Other of Mine)](#Wikis-other-of-mine)
@@ -241,6 +242,11 @@ External Libraries [1]:
 * pdf2xml (also Python) is slightly quicker than pypdf2xml but doesn’t handle Type 2 fonts properly.
 
 1. http://forum.world.st/LiteratureResearcher-where-graphs-PDFs-and-BibTex-happily-live-together-tp5005883p5012110.html
+
+# Playground Pages
+
+* To name a page, double-click on the tab label
+* The only way to access is currently via Spotter ([per Doru](http://forum.world.st/Listing-Named-Play-Pages-tp4908505.html))
 
 # Processes, External
 
