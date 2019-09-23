@@ -58,6 +58,14 @@ cleanNameInput: aString
 	^ map at: aString ifPresent: [ :v | v ] ifAbsent: [ aString ]
 ```
 
+For PetitParser, `#parse:withContext:` seems to be a good sanitation hook:
+```smalltalk
+MyParser >> #parse: aString withContext: context
+	| cleanInput |
+	cleanInput := self cleanInput: aString.
+	^ super parse: cleanInput withContext: context.
+```
+
 ## Fuel Migration
 One hurdle is that you can not serialize/materialize between Fuel versions. Thus, if you are migrating from Pharo 5 with Fuel version 1.9.3 to Pharo 6 with Fuel version 1.9.4, you have two initial options: upgrade Fuel in the source image or downgrade in the target image (or both) until you find a version that works in both images. If the above fails, for example because too many Pharo versions have been released (e.g. porting from Pharo 3 to Pharo 6), you may be able to migrate in steps across several versions (if your project loads in all of them!), but it would probably be easier to use a different library, like STON.
 
