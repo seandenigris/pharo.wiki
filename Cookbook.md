@@ -2,13 +2,13 @@
 
 1. [AST](#AST)
 1. [Databases](#Databases)
-1. [Data Migration](#Data-Migration)
+1. [Data Import/Export (Fuel, CSV, etc.)](#Data-ImportExport)
 1. [Docker](#Docker)
 1. [Email Addresses](#Email-Addresses)
 1. [Encryption](#Encryption)
 1. [Epicea](#Epicea)
 1. [Graphics](#Graphics)
-1. [HTML Import/Export](#HTML-Import/Export)
+1. [HTML](#HTML)
 1. [JSON APIs](#JSON-APIs)
 1. [Libraries of Interest](#Libraries-of-Interest)
 1. [PDFs](#PDFs)
@@ -45,8 +45,20 @@
 
 > For traditional multi-user ORM + SQL database I'd look at P3 from Sven for Postgres with GLORP… And I would probably generate GLORP descriptors from Magritte by default - Stephan Eggermont via Discord #learning-help 10/8/2017
 
-# Data Migration
-## Fuel
+# Data Import/Export
+## Sanitizing Input
+When importing a large amount of data, inconsistencies (e.g. do to manual error) are common. For instance, "all" names are stored as "last name, first name" except that some omit the comma, some are "first name last name", etc. Rather than trying to extend parsers and other input processing machinery to handle every case, it may be easier to map and fix the anomalies first. For example:
+```smalltalk
+cleanNameInput: aString
+	| map |
+	map := { 
+		'Smiiiiith, John' -> 'Smith, John'. "Last name misspelled"
+		'Doe Jr., Jane' -> 'Doe, Jane Jr.'. "generational in a weird place"
+	} asDictionary.
+	^ map at: aString ifPresent: [ :v | v ] ifAbsent: [ aString ]
+```
+
+## Fuel Migration
 One hurdle is that you can not serialize/materialize between Fuel versions. Thus, if you are migrating from Pharo 5 with Fuel version 1.9.3 to Pharo 6 with Fuel version 1.9.4, you have two initial options: upgrade Fuel in the source image or downgrade in the target image (or both) until you find a version that works in both images. If the above fails, for example because too many Pharo versions have been released (e.g. porting from Pharo 3 to Pharo 6), you may be able to migrate in steps across several versions (if your project loads in all of them!), but it would probably be easier to use a different library, like STON.
 
 ### Upgrading/Downgrading
@@ -195,7 +207,7 @@ Metacello new
    load
 ```
 
-# HTML Import/Export
+# HTML
 
 ## Strategies
 
