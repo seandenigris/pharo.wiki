@@ -33,8 +33,13 @@
 
 # Databases
 
-> there are various options. file-based: SQLite via UDBC or Garage, Unqlite via punqlite. UDBC/Garage are for SQL DBMS, also supporting PostgreSQL, MySQL, ... sven wrote a PostgreSQL wire protocol implementation called P3. Glorp which is an ORM works over some of these.
-voyage is an OO persistence API. its main backend is mongodb, although i think there is at least one other. - Pierce Ng via Discord #learning-help 10/8/2017
+## File-Based
+* SQLite - [The SQLite3 API is very well documented, and the UDBC-SQLite3 project (https://github.com/astares/Pharo-UDBC) is a nice and clean binding to it.](http://forum.world.st/Re-Pharo-users-Digest-Vol-77-Issue-67-tp5104319.html)
+* Unqlite via punqlite
+* PostgreSQL - sven wrote a PostgreSQL wire protocol implementation called P3
+* Any SQL DB via UDBC/Garage (e.g. the above, MySQL)
+
+> Glorp which is an ORM works over some of these. Voyage is an OO persistence API whose main backend is mongodb, although i think there is at least one other. - Pierce Ng via Discord #learning-help 10/8/2017
 
 > Let's not forget Gemstone, which is commercial, but free for some limited use. It has all advantages of OOP and Smalltalk, no ORM problems. You can write prepared queries in Smalltalk on Gemstone DB side, which can be optimized (to avoid large memory consumption on client side in Pharo). There is a tool GTConnector? for Pharo which looked nice in presentation. We used Gemstone in my previous job and it was most stable component of entire stack I believe. - David Bajger via Discord #learning-help 10/8/2017
 
