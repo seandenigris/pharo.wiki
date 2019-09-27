@@ -1,0 +1,2 @@
+## Q: Glamour - what is its status?
+A: [Tudor Girba suggested](http://forum.world.st/Bug-issues-tp5070954p5071018.html) that Glamour would probably be in a maintenance phase with no new features. In March 2018, Pharo board members [said](http://forum.world.st/Roadmap-to-Pharo-7-Release-tp5071933.html) that they were rewriting core tools to not depend on Glamour, but that neither it nor GT were being removed from the image.
