@@ -257,7 +257,8 @@ Can we write simple glue code (e.g. a visitor) to generate ZnHtmlOutputStream DS
 - [TreeQuery](https://github.com/juliendelplanque/TreeQuery) - not sure how applies exactly, but suggested by @CyrilFercilot
 
 ## Cool (Misc.)
-* Equality/Hashing - http://smalltalkhub.com/#!/~CAR/ReusableBricks/packages/Equals via Noury
+* [Equality/Hashing](http://smalltalkhub.com/#!/~CAR/ReusableBricks/packages/Equals) via Noury
+* [Iterators](https://github.com/juliendelplanque/Iterators)
 
 # PDFs
 
