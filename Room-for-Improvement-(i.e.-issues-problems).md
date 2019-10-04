@@ -7,6 +7,9 @@ From the legendary days of Xerox PARC, Alan Kay and Co. have been focused on sho
 A classic example of the frustration of dealing with this area is the editor.
 - Here is [a great case study thread](http://forum.world.st/Customizing-the-Caret-of-a-PluggableTextMorph-td4640245.html#a4640249)
 
+# Iceberg - Absolute Repo Paths
+In the DeNigrisPreferences project, see [`DeNigrisPreferences >> #fixIcebergRepoLocations`](https://github.com/seandenigris/Pharo-Preferences/blob/8b446f7a7999eb44151c0a3c9217d31bb542c597/src/DeNigrisPreferences-Core/DeNigrisPreferences.class.st#L366) for a script you can adapt. There is an outstanding [Pharo issue about this](https://github.com/pharo-vcs/iceberg/issues/26).
+
 # Time Zone Fiasco
 There is a very annoying gotcha which comes up from time to time on the MLs. The offset of a `DateAndTime` et al is computed based on the current offset of the locale of the image. While this might not seem like too big of a deal at first glance, the problem is DST. Consider this thought experiment: at 11:59pm before DST changes, eval `aDate := '1/1/1901' asDate`. Now, wait two minutes and at 12:01am eval `self assert: '1/1/1901' asDate = aDate` and… whammo, an exception! The "different" offsets render equal dates unequal depending on when the objects were *created*. The fact that the offset is the one active at object *creation* is the key error, because it should be the offset active when the date *occurred*.
 
