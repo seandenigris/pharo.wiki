@@ -12,11 +12,12 @@
 1. [JSON APIs](#JSON-APIs)
 1. [Libraries of Interest](#Libraries-of-Interest)
 1. [PDFs](#PDFs)
-
+1. [Playground Pages](#Playground-Pages)
 1. [Processes, External](#Processes-External)
 1. [Web Stacks](#Web-Stacks)
-1. [Wikis (Other of Mine)](#Wikis-other-of-mine)
 1. [Underscore Assignment](#Underscore-Assignment)
+1. [Visualization](#Visualization)
+1. [Wikis (Other of Mine)](#Wikis-other-of-mine)
 1. [Zinc](#Zinc)
 
 # AST
@@ -433,6 +434,21 @@ This was originally explained in the Pharo CollaborActive book, which has moved 
 - http://onsmalltalk.com/seaside
 - http://onsmalltalk.com/using-magritte-with-seaside
 
+# Visualization
+
+## Roassal - Updating in Moose 7
+Moose 7 loads Roassal packages directly instead of using the baseline, so it is not straightforward to update. There are a few extra steps (described in code comments below):
+```smalltalk
+"Delete existing Roassal2 package"
+
+Metacello new
+    baseline: 'Roassal2';
+    repository: 'github://ObjectProfile/Roassal2/src';
+    load.
+
+"Checkout local master to sync working copy"
+```
+
 # Wikis (Other of Mine)
 
 - [Magritte3](https://github.com/seandenigris/Magritte3/wiki)
@@ -449,8 +465,6 @@ Alternatively, passing the URL through FileSystem first ([via Sven](http://forum
 ```smalltalk
 'http://myhost/path/with/umlaut/äöü.txt' asFileReference asUrl.
 ```
-
-
 
 ## `aZnUrl` + a Compound Path String
 The two easiest options are `aString addedToZnUrl: url` or the convenience method ` url / aString`, both of which return a copy of the URL (see [this Pharo Users ML thread](http://forum.world.st/ZnUrl-Add-multiple-segment-string-tp4672728p4677056.html) for motivation)
