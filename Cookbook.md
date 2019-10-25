@@ -1,6 +1,7 @@
 # TOC
 
 1. [AST](#AST)
+1. [Commands](#Commands)
 1. [Databases](#Databases)
 1. [Data Import/Export (Fuel, CSV, etc.)](#Data-ImportExport)
 1. [Docker](#Docker)
@@ -31,6 +32,10 @@
 ### Users
 - `MAElementDescription>>#addTo:as:` in Magritte-Developer
 - `ConfigurationOf class>>#createBaselineFrom:` in DeNigrisPreferences
+
+# Commands
+
+Pharo uses the [Commander library](https://github.com/seandenigris/Commander). See its README for an overview and [here is an example usage](https://github.com/seandenigris/Simple-Persistence/tree/master/src/SimplePersistence-Core.package/SpPersistInstVarCommand.class).
 
 # Databases
 
