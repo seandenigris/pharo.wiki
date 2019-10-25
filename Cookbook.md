@@ -15,9 +15,10 @@
 1. [PDFs](#PDFs)
 1. [Playground Pages](#Playground-Pages)
 1. [Processes, External](#Processes-External)
-1. [Web Stacks](#Web-Stacks)
+1. [Rewriting](#Rewriting)
 1. [Underscore Assignment](#Underscore-Assignment)
 1. [Visualization](#Visualization)
+1. [Web Stacks](#Web-Stacks)
 1. [Wikis (Other of Mine)](#Wikis-other-of-mine)
 1. [Zinc](#Zinc)
 
@@ -369,6 +370,22 @@ This gives you total control (at the obvious cost of LOC!). Reasons you may want
 
 1. http://forum.world.st/Running-in-background-with-OSProcess-tp4615534.html
 
+# Rewriting
+
+Documentation: 
+- ML Posts
+  - http://forum.world.st/Adding-a-statement-when-rewriting-td4668879.html
+  - http://forum.world.st/RB-API-td3781019.html
+  - http://forum.world.st/Classes-referenced-in-code-string-td4244214.html
+  - http://forum.world.st/Adding-a-statement-programmatically-tp4454447p4459879.html
+- I found http://www.refactory.com/tools/refactoring-browser/rewrite-tool to be quite helpful re the basics. 
+- `look in the notes folder inside the ParseTreeRewriter chapter on github.` [per Steph](http://forum.world.st/Rewrite-rules-doc-tp4775759p4775928.html)
+- https://ci.inria.fr/pharo-contribution/job/PharoForTheEnterprise/lastSuccessfulBuild/artifact/RewriteTool/RewriteTool.pier.pdf
+- http://st-www.cs.illinois.edu/users/brant/Refactory/Lint.html
+- http://www.lukas-renggli.ch/blog/slime
+- http://www.lukas-renggli.ch/blog/ob-rb-3
+- http://www.lukas-renggli.ch/blog/ignoring-lint-rules
+
 # Underscore Assignment
 
 Pharo 2 or earlier must be used because [it seems this capability was removed in Pharo 3.0](https://pharo.fogbugz.com/f/cases/10376/). Here is an example:
@@ -384,6 +401,21 @@ change execute
 ```
 
 This was originally explained in the Pharo CollaborActive book, which has moved to [here](http://pharo.gemtalksystems.com/book). The original URL, http://book.pharo-project.org, doesn't seem to exist or be navigable via [the internet archive](https://wayback.archive.org/web/20130403003537/http://book.pharo-project.org/)
+
+# Visualization
+
+## Roassal - Updating in Moose 7
+Moose 7 loads Roassal packages directly instead of using the baseline, so it is not straightforward to update. There are a few extra steps (described in code comments below):
+```smalltalk
+"Delete existing Roassal2 package"
+
+Metacello new
+    baseline: 'Roassal2';
+    repository: 'github://ObjectProfile/Roassal2/src';
+    load.
+
+"Checkout local master to sync working copy"
+```
 
 # Web Stacks
 
@@ -438,21 +470,6 @@ This was originally explained in the Pharo CollaborActive book, which has moved 
 ## Resources
 - http://onsmalltalk.com/seaside
 - http://onsmalltalk.com/using-magritte-with-seaside
-
-# Visualization
-
-## Roassal - Updating in Moose 7
-Moose 7 loads Roassal packages directly instead of using the baseline, so it is not straightforward to update. There are a few extra steps (described in code comments below):
-```smalltalk
-"Delete existing Roassal2 package"
-
-Metacello new
-    baseline: 'Roassal2';
-    repository: 'github://ObjectProfile/Roassal2/src';
-    load.
-
-"Checkout local master to sync working copy"
-```
 
 # Wikis (Other of Mine)
 
