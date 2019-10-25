@@ -372,7 +372,15 @@ This gives you total control (at the obvious cost of LOC!). Reasons you may want
 
 # Rewriting
 
-Documentation: 
+## Examples
+Replace all calls to `#deprecated:` to `#deprecated:on:in:` (to fix Pharo Issue 4718):
+```smalltalk
+        RBParseTreeRewriter new
+                replace: '``@object deprecated: ``@arg1 '
+                with: '``@object deprecated: ``@arg1 on:(''', dateString,  ''') in:(''Pharo', versionNumber asString, ''')'.
+```
+
+## Documentation
 - ML Posts
   - http://forum.world.st/Adding-a-statement-when-rewriting-td4668879.html
   - http://forum.world.st/RB-API-td3781019.html
