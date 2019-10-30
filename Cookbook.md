@@ -380,6 +380,8 @@ Replace all calls to `#deprecated:` to `#deprecated:on:in:` (to fix Pharo Issue 
                 with: '``@object deprecated: ``@arg1 on:(''', dateString,  ''') in:(''Pharo', versionNumber asString, ''')'.
 ```
 
+- [Scoping](https://gist.github.com/gcotelli/8a6afbbd04809f79aa6fff25674458db)
+
 ## Documentation
 - ML Posts
   - http://forum.world.st/Adding-a-statement-when-rewriting-td4668879.html
