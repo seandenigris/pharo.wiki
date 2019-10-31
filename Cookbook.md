@@ -372,7 +372,7 @@ This gives you total control (at the obvious cost of LOC!). Reasons you may want
 
 # Rewriting
 
-## Examples
+## Examples / Documentation
 Replace all calls to `#deprecated:` to `#deprecated:on:in:` (to fix Pharo Issue 4718):
 ```smalltalk
         RBParseTreeRewriter new
@@ -380,19 +380,30 @@ Replace all calls to `#deprecated:` to `#deprecated:on:in:` (to fix Pharo Issue 
                 with: '``@object deprecated: ``@arg1 on:(''', dateString,  ''') in:(''Pharo', versionNumber asString, ''')'.
 ```
 
-- [Scoping](https://gist.github.com/gcotelli/8a6afbbd04809f79aa6fff25674458db)
+### Semantic Analysis
+Which classes are referenced in this source code?
+```
+source := 'Object new. String new'.
+ast := RBParser parseExpression: source. 
+ast annotateInClass: UndefinedObject. 
+ast allChildren 
+ select: [ :each | each isVariable and: [ each variableBinding isLiteralBinding ] ]) 
+     collect: [ :each | each variableBinding binding value ] 
 
-## Documentation
+   "--> an OrderedCollection(Object String)" 
+```
+
+- [Scoping](https://gist.github.com/gcotelli/8a6afbbd04809f79aa6fff25674458db)
+- [Statements, Adding](http://forum.world.st/Adding-a-statement-when-rewriting-td4668879.html)
+- Syntax via [refactory.com](https://refactory.com/rewrite-tool/) (includes images) or [U Illinois CS via wayback](https://web.archive.org/web/20150611033245/http://st-www.cs.illinois.edu/users/brant/Refactory/Rewrite.html) (no images)
 - ML Posts
-  - http://forum.world.st/Adding-a-statement-when-rewriting-td4668879.html
   - http://forum.world.st/RB-API-td3781019.html
   - http://forum.world.st/Classes-referenced-in-code-string-td4244214.html
   - http://forum.world.st/Adding-a-statement-programmatically-tp4454447p4459879.html
 - I found http://www.refactory.com/tools/refactoring-browser/rewrite-tool to be quite helpful re the basics. 
 - `look in the notes folder inside the ParseTreeRewriter chapter on github.` [per Steph](http://forum.world.st/Rewrite-rules-doc-tp4775759p4775928.html)
 - https://ci.inria.fr/pharo-contribution/job/PharoForTheEnterprise/lastSuccessfulBuild/artifact/RewriteTool/RewriteTool.pier.pdf
-- http://st-www.cs.illinois.edu/users/brant/Refactory/Lint.html
-- http://www.lukas-renggli.ch/blog/slime
+- [http://st-www.cs.illinois.edu/users/brant/Refactory/Lint.html via wayback](https://web.archive.org/web/20150611033230/http://st-www.cs.illinois.edu/users/brant/Refactory/Lint.html)
 - http://www.lukas-renggli.ch/blog/ob-rb-3
 - http://www.lukas-renggli.ch/blog/ignoring-lint-rules
 
