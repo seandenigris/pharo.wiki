@@ -395,7 +395,7 @@ ast allChildren
 
 - [Scoping](https://gist.github.com/gcotelli/8a6afbbd04809f79aa6fff25674458db)
 - [Statements, Adding](http://forum.world.st/Adding-a-statement-when-rewriting-td4668879.html)
-- Syntax via [refactory.com](https://refactory.com/rewrite-tool/) (includes images) or [U Illinois CS via wayback](https://web.archive.org/web/20150611033245/http://st-www.cs.illinois.edu/users/brant/Refactory/Rewrite.html) (no images)
+- Syntax via [refactory.com](https://refactory.com/rewrite-tool/) (includes images, but code poorly formatted) or [U Illinois CS via wayback](https://web.archive.org/web/20150611033245/http://st-www.cs.illinois.edu/users/brant/Refactory/Rewrite.html) (no images, but code formatted better)
 - ML Posts
   - http://forum.world.st/RB-API-td3781019.html
   - http://forum.world.st/Classes-referenced-in-code-string-td4244214.html
