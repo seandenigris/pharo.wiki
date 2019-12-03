@@ -12,6 +12,7 @@
 1. [HTML](#HTML)
 1. [JSON APIs](#JSON-APIs)
 1. [Libraries of Interest](#Libraries-of-Interest)
+1. [Metamodel (i.e. Ring)](#Metamodel)
 1. [Parsing](#Parsing)
 1. [PDFs](#PDFs)
 1. [Playground Pages](#Playground-Pages)
@@ -269,6 +270,23 @@ Can we write simple glue code (e.g. a visitor) to generate ZnHtmlOutputStream DS
 ## Cool (Misc.)
 * [Equality/Hashing](http://smalltalkhub.com/#!/~CAR/ReusableBricks/packages/Equals) via Noury
 * [Iterators](https://github.com/juliendelplanque/Iterators)
+
+# Metamodel
+One can use Ring to work with code that would not load cleanly into a Pharo image (e.g. missing classes). Pavel shared this script on Discord `#general` 12/2/19 @ 1:41pm EDT:
+```smalltalk
+repoName := 'pharo'.
+repo := IceRepository registry detect: [ :e | e name = repoName ] ifNone: [ nil ].
+commit := repo headCommit.
+commit packageNames.
+env := RGEnvironment new.
+commit packageNames do: [ :packageName |
+    | snap |
+    snap := commit snapshotFor: (RPackage named: packageName).
+    snap importInto: env asPackageNamed: packageName ] displayingProgress: 'loading'.
+
+env clean.
+env browse.
+```
 
 # Parsing
 
