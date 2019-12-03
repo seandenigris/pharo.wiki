@@ -287,6 +287,20 @@ commit packageNames do: [ :packageName |
 env clean.
 env browse.
 ```
+And here's an example of rewriting the Ring model:
+```smalltalk
+class := RGClass named: 'MyClass'.
+class package: (class environment ensurePackageNamed: 'MyPackage').
+class compile: 'myMethod
+    self assert: 1 = 2' classified: 'accessing'.
+
+method := class >> #myMethod.
+parseTree := method parseTree.
+r := RBParseTreeRewriter new.
+r replace: '`@receiver assert: `@arg = `@arg2' with: '`@receiver assert: `@arg equals: `@arg2'.
+(r executeTree: parseTree) ifTrue: [ class compile: parseTree formattedCode classified: method protocol].
+class environment browse.
+```
 
 # Parsing
 
