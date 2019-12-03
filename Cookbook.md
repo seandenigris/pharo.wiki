@@ -12,6 +12,7 @@
 1. [HTML](#HTML)
 1. [JSON APIs](#JSON-APIs)
 1. [Libraries of Interest](#Libraries-of-Interest)
+1. [Parsing](#Parsing)
 1. [PDFs](#PDFs)
 1. [Playground Pages](#Playground-Pages)
 1. [Processes, External](#Processes-External)
@@ -268,6 +269,34 @@ Can we write simple glue code (e.g. a visitor) to generate ZnHtmlOutputStream DS
 ## Cool (Misc.)
 * [Equality/Hashing](http://smalltalkhub.com/#!/~CAR/ReusableBricks/packages/Equals) via Noury
 * [Iterators](https://github.com/juliendelplanque/Iterators)
+
+# Parsing
+
+## PEG Grammars
+There are apparently at least to syntaxes: the original - and more common - Byran Ford syntax, and Xtreams syntax.
+
+## Converting e.g. ABNF (e.g. from rfc) to PEG
+I described my experience on Pharo Users, both documenting the twists and turns [here](http://forum.world.st/Xtreams-Extending-Bootstrap-tp4902579.html) as well as some more general useful lessons [here](http://forum.world.st/Xtreams-Debugging-Grammars-tp4902581p4903438.html):
+> Two problems I found copy/pasting grammars from standard docs: 
+> - Repititions (*) were prefix instead of postfix 
+> - "\" had to be escaped to "\\" 
+
+> I still wonder about debugging techniques, though. If one was building a grammar from scratch, it might be easy to start with blocks that are constantly working, but the grammar in RFC 5322 is very interwoven. It's hard to see which rules are necessary up front.
+
+## Xtreams
+VW Library ported to Pharo
+- Repos
+  - http://www.squeaksource.com/Xtreams, from which the Pharo 4 Config Browser loads
+  - https://github.com/mkobetic/Xtreams
+  - http://smalltalkhub.com/#!/~juampi/Xtreams/, which claims to be porting Xtreams to "Pharo 6". [Per Juan Pablo Sandoval](http://forum.world.st/Xtreams-Which-Repository-tp4887888p4887923.html):
+> I am working on the repository #2, ~juampi/Xtreams.  It is a temporal fork from the repo #1. 
+
+> At the moment, I was playing with the configuration of Xtreams to avoid the warnings and/or errors during the load on Pharo5. I think it is ok now for Pharo5. 
+
+> The next steps are: 
+> - Updating the code of the repo to latest code in VW. I did my first attempt, but as I am not a Xtreams/VW expert, it is taking more time than I expected. BTW, any suggestion for this step would be appreciated.
+> - Improving the API of Xtreams.
+
 
 # PDFs
 
