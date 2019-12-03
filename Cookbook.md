@@ -305,6 +305,7 @@ I described my experience on Pharo Users, both documenting the twists and turns 
 VW Library ported to Pharo
 - Repos
   - http://www.squeaksource.com/Xtreams, from which the Pharo 4 Config Browser loads
+  - https://github.com/seandenigris/Xtreams-Pharo, which is a port of the above to GH, with some additional experiments/improvements/documentation
   - https://github.com/mkobetic/Xtreams
   - http://smalltalkhub.com/#!/~juampi/Xtreams/, which claims to be porting Xtreams to "Pharo 6". [Per Juan Pablo Sandoval](http://forum.world.st/Xtreams-Which-Repository-tp4887888p4887923.html):
 > I am working on the repository #2, ~juampi/Xtreams.  It is a temporal fork from the repo #1. 
