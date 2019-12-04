@@ -315,6 +315,13 @@ I described my experience on Pharo Users, both documenting the twists and turns 
 
 > I still wonder about debugging techniques, though. If one was building a grammar from scratch, it might be easy to start with blocks that are constantly working, but the grammar in RFC 5322 is very interwoven. It's hard to see which rules are necessary up front.
 
+## PetitParser(2)
+PetitParser was redesigned by Jan Kurs. Tudor Girba wrote [this thorough explanatory blog post](http://www.humane-assessment.com/blog/introducing-petitparser2/). In summary:
+- Optimization offers 2-5 time speed increase
+- `#asParser` -> `#asPParser` so both lib versions can be loaded simultaneously. Per Tudor: "This transition is needed for parsers that rely on deeper constructs from the original PetitParser, such as concrete names of classes."
+- More understandable because Parsers have been split into Nodes and Visitors.
+- Streams eliminate need to have entire input in memory.
+
 ## Xtreams
 VW Library ported to Pharo
 - Repos
