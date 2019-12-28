@@ -9,6 +9,7 @@
 1. [Encryption](#Encryption)
 1. [Epicea](#Epicea)
 1. [Graphics](#Graphics)
+1. [Host Window Customization](#Host-Window-Customization)
 1. [HTML](#HTML)
 1. [JSON APIs](#JSON-APIs)
 1. [Libraries of Interest](#Libraries-of-Interest)
@@ -233,6 +234,10 @@ Metacello new
    repository: 'github://pharo-graphics/Tutorials/src';
    load
 ```
+
+# Host Window Customization
+* Change Title: `DisplayScreen hostWindowTitle: 'Hi there'`
+* Change Icon (Linux-only): `DisplayScreen hostWindowIcon: (FileLocator imageDirectory / 'icon1.ico') fullName.`. For other platforms, you get the cryptic message: `Error: File existing but not found by the VM sorry, try another location...`. Vincent Blondeau explained in the Discord Pharo development channel on 10/20/2019 that he implemented in Linux because that's where he works.
 
 # HTML
 
