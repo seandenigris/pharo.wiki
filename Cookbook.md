@@ -54,7 +54,7 @@ Pharo uses the [Commander library](https://github.com/seandenigris/Commander). S
 ## File-Based
 * SQLite
   * [The SQLite3 API is very well documented, and the UDBC-SQLite3 project (https://github.com/astares/Pharo-UDBC) is a nice and clean binding to it.](http://forum.world.st/Re-Pharo-users-Digest-Vol-77-Issue-67-tp5104319.html)
-  * https://github.com/juliendelplanque/SQLite3
+  * https://github.com/juliendelplanque/SQLite3. Here's a usage example [gist](https://gist.github.com/seandenigris/c5b2d2b025b255be1c70a2ace42e19ed).
 * Unqlite via punqlite
 * PostgreSQL - sven wrote a PostgreSQL wire protocol implementation called P3
 * Any SQL DB via UDBC/Garage (e.g. the above, MySQL)
