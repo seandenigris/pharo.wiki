@@ -67,7 +67,7 @@ Pharo uses the [Commander library](https://github.com/seandenigris/Commander). S
 
 # Data Import/Export
 ## Sanitizing Input
-When importing a large amount of data, inconsistencies (e.g. do to manual error) are common. For instance, "all" names are stored as "last name, first name" except that some omit the comma, some are "first name last name", etc. Rather than trying to extend parsers and other input processing machinery to handle every case, it may be easier to map and fix the anomalies first. For example:
+When importing a large amount of data, inconsistencies (e.g. due to manual error) are common. For instance, "all" names are stored as "last name, first name" except that some omit the comma, some are "first name last name", etc. Rather than trying to extend parsers and other input processing machinery to handle every case, it may be easier to map and fix the anomalies first. For example:
 ```smalltalk
 cleanNameInput: aString
 	| map |
@@ -91,21 +91,17 @@ One hurdle is that you can not serialize/materialize between Fuel versions. Thus
 
 ### Upgrading/Downgrading
 
-#### Script (known to work in Pharo 3+)
-```smalltalk
-Metacello new
-	configuration: 'Fuel';
-	smalltalkhubUser: 'Pharo' project: 'Fuel';
-	version: '1.9.4';
-	load.
-```
+#### Installation
+Varies by Pharo platform. See [here](https://github.com/theseion/Fuel#installation) for options.
 
 #### Pharo Default Fuel Versions
 
 | Pharo Version | Fuel Default | Fuel Loadable |
 | --- | --- | --- |
 | 3 | 1.9.3 | 1.9.4 |
-| 4+ | 1.9.4 | n/a |
+| 4-6 | 1.9.4 | ? |
+| 7 | 1.9.4 | 3.0.0 |
+| 8 | 3.0.0 | ? |
 
 ### Handling Class Renames ([per Mariano](http://forum.world.st/Moving-data-into-new-package-image-version-tp4628820p4628830.html))
 ```smalltalk
