@@ -51,29 +51,45 @@ Pharo uses the [Commander library](https://github.com/seandenigris/Commander). S
 * Example: Magritte-GT's `ClyTagInspectorExtensionCommand`
 
 # Contributing
+I.e. to External (i.e. non-personal) Projects
 
 **Warning: WIP.** I am learning as I go. This section is very shaky and untested at the moment; just a collection of things I need to test out.
 
-How to Contribute to Pharo (from 2019-07-18 Tech Talk by Marcus Denker https://www.youtube.com/watch?v=90T0OSb_Fuo):
-1. Re-Clone repo from your fork. Iceberg -> Repair repository -> clone again
-2. Create backstop branch: Iceberg -> Repair repository -> create new branch pointing to image commit
-3. In Iceberg, if issue GH -> New branch for issue; otherwise just new branch
+## Setup
+When contributing code to shared/public projects, there are three possible starting points (in ascending order of complexity):
 
+### 1. Project Not Loaded i.e. not already in your image
+Example: Any random Pharo-based project on GH
+- Fork (if you haven't already)
+- Load your fork via Metacello API; it might be good to specify a release tag as a commitish if the project uses them (but release tags are not synced to forks)
 
-But... In 2020-01-23 Tech Talk re external project contributions (https://www.youtube.com/watch?v=-jenQJp5m2U), Pablo recommended cloning official repo and adding fork as remote
+### 2. Project Loaded, But Iceberg Repo Missing Local
+Example: Pharo
+Description: Because the image already knows what commitish you have, you can clone your fork and it will figure out a path from there to the checked out commitish
+Solution: Re-Clone repo from your fork. Iceberg -> Repair repository -> clone again
 
-Contribution to External Project
-
-1. Load via Metacello API; it might be good to specify a release tag as a commitish if the project uses them
-2. Create issue branch: Iceberg -> Repair repository -> create new branch pointing to image commit
-3. Commit
-4. Push - FYI it's normal to show lots of commits here
-
-Contribution to External Project that's part of Pharo
+### 3. Project Loaded, But No Iceberg Repo
+Example: Iceberg
+Description: Since there is no Iceberg repo, you don't know what commitish you have loaded
+Solution: 
+1. Add repo for upstream (not fork as above)
 1. Determine commitish loaded (e.g. for Iceberg, look in BaselineOfIDE>>#loadIceberg
-2. Load commitish e.g. for release, Iceberg -> Repository -> Right click on committish on left pane -> Checkout tag
-3. When merging, DO NOT CHECKOUT...
-4. Create issue branch
+1. Checkout commitish e.g. for release, Iceberg -> Repository -> Right click on committish on left pane -> Checkout tag
+1. When merging, DO NOT LOAD PACKAGES...
+
+Once you have an Iceberg repository with a commitish loaded (even if the head is detached), all paths converge to follow these steps:
+1. Backstop branch (optional): Iceberg -> Repair repository -> create new branch pointing to image commit
+2. Issue branch: In Iceberg, if issue GH -> New branch for issue; otherwise just new branch
+3. Commit - cherry pick if needed
+4. Push to fork - FYI it's normal to show lots of commits here
+5. PR - may have to choose correct base, but can always be changed later based on feedback from maintainers
+
+### Questions
+- What happens if you just load your out-of-date fork in #3 and then follow Marcus's steps for Pharo
+
+### References
+- How to Contribute to Pharo (from 2019-07-18 Tech Talk by Marcus Denker https://www.youtube.com/watch?v=90T0OSb_Fuo)
+- 2020-01-23 Tech Talk re external project contributions (https://www.youtube.com/watch?v=-jenQJp5m2U) by Pablo
 
 # Databases
 
