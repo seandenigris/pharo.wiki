@@ -2,6 +2,7 @@
 
 1. [AST](#AST)
 1. [Commands](#Commands)
+1. [Contributing](#Contributing)
 1. [Databases](#Databases)
 1. [Data Import/Export (Fuel, CSV, etc.)](#Data-ImportExport)
 1. [Docker](#Docker)
@@ -48,6 +49,31 @@ Pharo uses the [Commander library](https://github.com/seandenigris/Commander). S
 
 * NB. Be conscious of situations where multiple items may be selected
 * Example: Magritte-GT's `ClyTagInspectorExtensionCommand`
+
+# Contributing
+
+**Warning: WIP.** I am learning as I go. This section is very shaky and untested at the moment; just a collection of things I need to test out.
+
+How to Contribute to Pharo (from 2019-07-18 Tech Talk by Marcus Denker https://www.youtube.com/watch?v=90T0OSb_Fuo):
+1. Re-Clone repo from your fork. Iceberg -> Repair repository -> clone again
+2. Create backstop branch: Iceberg -> Repair repository -> create new branch pointing to image commit
+3. In Iceberg, if issue GH -> New branch for issue; otherwise just new branch
+
+
+But... In 2020-01-23 Tech Talk re external project contributions (https://www.youtube.com/watch?v=-jenQJp5m2U), Pablo recommended cloning official repo and adding fork as remote
+
+Contribution to External Project
+
+1. Load via Metacello API; it might be good to specify a release tag as a commitish if the project uses them
+2. Create issue branch: Iceberg -> Repair repository -> create new branch pointing to image commit
+3. Commit
+4. Push - FYI it's normal to show lots of commits here
+
+Contribution to External Project that's part of Pharo
+1. Determine commitish loaded (e.g. for Iceberg, look in BaselineOfIDE>>#loadIceberg
+2. Load commitish e.g. for release, Iceberg -> Repository -> Right click on committish on left pane -> Checkout tag
+3. When merging, DO NOT CHECKOUT...
+4. Create issue branch
 
 # Databases
 
