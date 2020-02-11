@@ -13,6 +13,7 @@
 1. [Host Window Customization](#Host-Window-Customization)
 1. [HTML](#HTML)
 1. [JSON APIs](#JSON-APIs)
+1. [Launcher](#Launcher)
 1. [Libraries of Interest](#Libraries-of-Interest)
 1. [Metamodel (i.e. Ring)](#Metamodel)
 1. [Parsing](#Parsing)
@@ -306,6 +307,16 @@ Can we write simple glue code (e.g. a visitor) to generate ZnHtmlOutputStream DS
 
 # JSON APIs
 - Here's [a good ML thread on the topic](http://forum.world.st/Best-Practices-for-Adapting-JSON-based-APIs-tp5103452.html)
+
+# Launcher
+
+## Add Template Example (*Hack*)
+```smalltalk
+officialGroup := PharoLauncher new templateRepository roots detect: [ :e | e name = 'Official distributions' ].
+officialGroup templatesAndGroups add: (self last copy 
+	setName: 'GToolkit' url: 'https://github.com/feenkcom/gtoolkit/releases/latest/download/GT.zip' asUrl;
+	yourself)
+```
 
 # Libraries of Interest
 
