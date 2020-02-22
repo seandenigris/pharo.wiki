@@ -36,12 +36,15 @@ aCollection do: [ :e |
 ### Other
 - Setting timezone to UTC: You can't just set the timezone to UTC, because then e.g. `DateAndTime now` will be off by `offset` hours. Apparently the primitive already takes the offset into account.
 
+## References
+- https://www.w3.org/TR/timezone/
+
 ## Libraries to Research
-- Chalten
+- [Chalten](https://github.com/ba-st/Chalten) - solves the problem for dates, which are abstract i.e. not time-based; but times still use the potentially wrong current local offset (I created [an issue](https://github.com/ba-st/Chalten/issues/8))
+- [ZTimestamp](https://github.com/svenvc/ztimestamp)
 - [TimezoneDatabase](http://www.squeaksource.com/TimeZoneDatabase.html)
 - Chronos (http://chronos-st.blogspot.com & https://wayback.archive.org/web/20130121220237/http://www.chronos-st.org)
 - Thread re Chalten vs Chronos - http://forum.world.st/The-Timing-of-Time-tt48793.html
-
 
 ## Bug Reports
 - http://forum.world.st/Timezone-offset-in-Date-why-tt4830101.html
