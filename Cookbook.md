@@ -129,7 +129,9 @@ MyParser >> #parse: aString withContext: context
 	^ super parse: cleanInput withContext: context.
 ```
 
-## Fuel Migration
+## Fuel 
+
+### Migration
 One hurdle is that you can not serialize/materialize between Fuel versions. Thus, if you are migrating from Pharo 5 with Fuel version 1.9.3 to Pharo 6 with Fuel version 1.9.4, you have two initial options: upgrade Fuel in the source image or downgrade in the target image (or both) until you find a version that works in both images. If the above fails, for example because too many Pharo versions have been released (e.g. porting from Pharo 3 to Pharo 6), you may be able to migrate in steps across several versions (if your project loads in all of them!), but it would probably be easier to use a different library, like STON.
 
 ### Upgrading/Downgrading
@@ -154,12 +156,7 @@ materializer
 ```
 
 ### Blocks (and Use by `SortedCollection`s)
-
-The cleanest and easiest way to serialize a `SortedCollection` is to:
-1. Use the default sorting behavior (i.e. `#<=`), which means `#sortBlock` will be nil.
-2. Implement `#<=` on the domain object elements.
-
-Otherwise, you may get an error like this (as [I reported on the Pharo ML](http://forum.world.st/Fuel-Error-in-Latest-Launcher-tp5080146.html)):
+The problem with serializing blocks is that they drag in their outerContext, even if the block is clean and doesn't (from the user perspective) need any information from it. If this method's bytecodes have changed, an error will be signaled. For example, (as [I reported on the Pharo ML](http://forum.world.st/Fuel-Error-in-Latest-Launcher-tp5080146.html)):
 ```
 CompiledMethod(Object)>>errorSubscriptBounds: 
 CompiledMethod(Object)>>at: 
@@ -198,6 +195,56 @@ FaAction>>#actionBlock
 				ifFalse: [actionBlock := self compile: action ] ]
 ```
 
+#### Recovering Un-materialize-able Blocks/Methods
+If you find yourself in the situation that you have serialized methods which you then can't materialize, maybe this exchange from the Fuel ML will be a starting point to recover your data:
+
+>> Is there any way to hook in during materialization and say, if the
+>> block is clean, recompile it instead of doing the usual?
+
+> No, there's no way to hook in there but you could modify the methods beforehand, either manually of by compiling from the command line, for example.
+> Without having tested it, you would do something like this:
+
+> Modify FLGlobalCompiledMethodCluster>>materializeInstanceWith: so it doesn't raise an error when the byte codes have changed. That will make
+> it possible to load the methods and associated blocks.
+> Now it gets trickier as you might have to adjust the size and content of the block closure if the compiled method has changed. You can do that in
+> FLVariableObjectCluster>>materializeInstanceWith: to modify the size of the block and in FLVariableObjectCluster>>materializeReferencesVariablePartOf:with:
+> to change the contents. To know what you have to put in you'll have to look at the differences between the old and new methods and the byte codes they
+> generate.
+> You can, of course, just replace the materialized block with one that you compile on the fly too.
+
+> Remember to never change what is read from the decoder, even when you don't need the result, as you'll end up a wrong offset.
+
+
+> After having said all that, I belive your problem should be fixed by simply removing the FLMethodChaned error because what you'll get then is just
+> a BlockClosure whose outer context is the compiled method that was found on the class, regardless of what that looks like. Now, this may still break
+> your debugger but you can inspect the graph without problems.
+
+> As far as I remember there are no replacement hooks on Materialization
+> (only on serialization).
+> In any case, how do you know the serialized block/method would have the
+> source code? You know, most of the times the CompiledMethod just has a
+> pointer to sources/changes file....unless it encodes the source in it (it
+> was able to do that some time ago, but it was not the default).
+>> In the longer term, I’m wondering if this process could/should be the
+>> default for clean blocks? Or maybe Fuel could replace them with
+>> FullBlockClosures (would that even work/help)? It seems to me that for
+>> clean blocks - and maybe most blocks even if not clean - the user doesn’t
+>> care about the outer context, which is just an implementation detail, as
+>> long as referenced literals are copied. That said, I’m definitely not an
+>> expert in this area :)
+> First, here we're actually talking about method contexts, not (only) compiled methods.
+
+> The thing is we don't know anything about the context. We don't know that entry 5 corresponds to the variable named 'myvar' and the position of that variable
+> may have changed (or it may have been deleted) so we would risk assigning the value to the wrong variable. So to achieve this (which I'm not sure is possible) we would need to record meta
+> information on the variables. Actually, we would probably have to build an AST because we don't know that two compilers will generate the exact same byte code,
+> e.g., due to optimizations (inlining, for example). Then, at least we could probably keep the variables that still exist and fill the others with nil.
+
+> In summary, having to deal with closures is cumbersome :). For clean blocks, ignoring the fact that
+
+#### SortedCollections
+The cleanest and easiest way to serialize a `SortedCollection` is to:
+1. Use the default sorting behavior (i.e. `#<=`), which means `#sortBlock` will be nil.
+2. Implement `#<=` on the domain object elements.
 ### Misc
 
 - User report: https://gist.github.com/dassi/9da1aa153635f3df99643149d111021f
