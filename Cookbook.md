@@ -60,19 +60,24 @@ I.e. to External (i.e. non-personal) Projects
 When contributing code to shared/public projects, there are three possible starting points (in ascending order of complexity):
 
 ### 1. Project Not Loaded i.e. not already in your image
-Example: Any random Pharo-based project on GH
+**Example**: Any random Pharo-based project on GH
+
+#### Solution
 - Fork (if you haven't already)
 - Load your fork via Metacello API; it might be good to specify a release tag as a commitish if the project uses them (but release tags are not synced to forks)
 
 ### 2. Project Loaded, But Iceberg Repo Missing Local
-Example: Pharo
-Description: Because the image already knows what commitish you have, you can clone your fork and it will figure out a path from there to the checked out commitish
-Solution: Re-Clone repo from your fork. Iceberg -> Repair repository -> clone again
+**Example**: Pharo itself
+- Problem: Because the image already knows what commitish you have, you can clone your fork and it will figure out a path from there to the checked out commitish
+- Solution: Re-Clone repo from your fork. Iceberg -> Repair repository -> clone again
 
 ### 3. Project Loaded, But No Iceberg Repo
-Example: Iceberg
-Description: Since there is no Iceberg repo, you don't know what commitish you have loaded
-Solution: 
+**Example**: Iceberg
+
+#### Problem
+Since there is no Iceberg repo, you don't know what commitish you have loaded
+
+#### Solution
 1. Add repo for upstream (not fork as above)
 1. Determine commitish loaded (e.g. for Iceberg, look in BaselineOfIDE>>#loadIceberg
 1. Checkout commitish e.g. for release, Iceberg -> Repository -> Right click on committish on left pane -> Checkout tag
