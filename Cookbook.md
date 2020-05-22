@@ -9,6 +9,7 @@
 1. [Email Addresses](#Email-Addresses)
 1. [Encryption](#Encryption)
 1. [Epicea](#Epicea)
+1. [(u)FFI](#uFFI)
 1. [Graphics](#Graphics)
 1. [Host Window Customization](#Host-Window-Customization)
 1. [HTML](#HTML)
@@ -300,6 +301,13 @@ MailAddressParser addressesIn: aString
 
 # Epicea
 Currently the UI lacks the ability to search multiple packages at once. Therefore, [Pharo Enhancements](https://github.com/seandenigris/Pharo-Enhancements) has a little utility method: `EpCodeChange allAffectingPackagesNamed: [ :e | e beginsWith: 'Magritte' ]`. See the method comment for more info.
+
+# uFFI
+
+## Determining a library's dependencies
+From [this GH issue](https://github.com/badetitou/Pharo-LibVLC/issues/1#issuecomment-561320684):
+- Linux: `ldd file.so`
+- MacOs: `otool -L libvlc.dylib`
 
 # Graphics
 
