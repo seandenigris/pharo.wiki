@@ -309,6 +309,15 @@ From [this GH issue](https://github.com/badetitou/Pharo-LibVLC/issues/1#issuecom
 - Linux: `ldd file.so`
 - MacOs: `otool -L libvlc.dylib`
 
+## Pointers
+Research:
+- http://forum.world.st/uFFI-What-is-the-difference-between-FFIExternalObject-and-FFIOpaqueObject-tt5117043.html
+- http://forum.world.st/typedef-pointerArity-for-FFIOpaqueObjects-td4914975.html
+- http://forum.world.st/UFFI-isPointer-absolute-or-versus-naturalPointerArity-td4917236.html
+- http://forum.world.st/You-can-cheat-in-FFI-as-long-as-you-don-t-get-caught-tt5014618.html#a5015087
+- Inside a struct: http://forum.world.st/FFI-How-to-declare-pointer-to-external-structure-in-fields-tt5116802.html
+- http://forum.world.st/FFI-ByteArrays-Authentic-or-Fabricated-tt5116955.html
+
 # Graphics
 
 ## Cutting Edge Experiments
