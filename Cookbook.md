@@ -303,6 +303,7 @@ MailAddressParser addressesIn: aString
 Currently the UI lacks the ability to search multiple packages at once. Therefore, [Pharo Enhancements](https://github.com/seandenigris/Pharo-Enhancements) has a little utility method: `EpCodeChange allAffectingPackagesNamed: [ :e | e beginsWith: 'Magritte' ]`. See the method comment for more info.
 
 # uFFI
+- [Tradeoffs vs. a plugin per Juan Vuletich on Cuis ML](https://lists.cuis.st/mailman/archives/cuis-dev/2020-May/001736.html)
 
 ## Determining a library's dependencies
 From [this GH issue](https://github.com/badetitou/Pharo-LibVLC/issues/1#issuecomment-561320684):
