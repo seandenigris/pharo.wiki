@@ -26,6 +26,7 @@
 1. [Visualization](#Visualization)
 1. [Web Stacks](#Web-Stacks)
 1. [Wikis (Other of Mine)](#Wikis-other-of-mine)
+1. [XML](XML)
 1. [Zinc](#Zinc)
 
 # AST
@@ -700,6 +701,9 @@ Metacello new
 - [Magritte3](https://github.com/seandenigris/Magritte3/wiki)
 - [gtoolkit](https://github.com/seandenigris/gtoolkit/wiki)
 - [Calypso](https://github.com/seandenigris/Calypso/wiki)
+
+# XML
+- Removing empty whitespace nodes: Send `#removeAllFormattingNodes`. See [ML](http://forum.world.st/How-to-get-rid-of-empty-XML-nodes-tt5059684.html) for rationale on why these nodes exist in the first place.
 
 # Zinc
 
