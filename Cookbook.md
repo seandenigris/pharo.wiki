@@ -13,6 +13,7 @@
 1. [Graphics](#Graphics)
 1. [Host Window Customization](#Host-Window-Customization)
 1. [HTML](#HTML)
+1. [Iceberg/Git](#Iceberg_Git)
 1. [JSON APIs](#JSON-APIs)
 1. [Launcher](#Launcher)
 1. [Libraries of Interest](#Libraries-of-Interest)
@@ -375,6 +376,17 @@ There are several libraries, including:
 
 ## Pipeline Idea
 Can we write simple glue code (e.g. a visitor) to generate ZnHtmlOutputStream DSL from an HTML model (e.g. Soup)?
+
+## Iceberg_Git
+
+### Working on Multiple Features of the Same Project in the Same Image
+Scenario: While working on a feature branch that I've made commits to, I want to commit a fix that's part of an unrelated feature.
+Solution: Here's how to submit "just the second fix". NB: for *every* checkout described below, select `DO NOT CHECKOUT ANY PACKAGES` in the preview window:
+1. Checkout the commit on the first issue branch just before work began (i.e. the commit that's already part of the repo)
+2. Repair detached HEAD state by creating a "new branch from image commit" for the second feature
+3. Commit second feature fix
+4. Checkout the first feature branch. Remember that the second feature fix will now show as uncommitted, so if you want the second fix to remain loaded, when you make further commits to the first feature you'll need to uncheck those changes. 
+5. As needed, switch between feature branches to make additional commits to either feature.
 
 # JSON APIs
 - Here's [a good ML thread on the topic](http://forum.world.st/Best-Practices-for-Adapting-JSON-based-APIs-tp5103452.html)
