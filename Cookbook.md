@@ -13,7 +13,7 @@
 1. [Graphics](#Graphics)
 1. [Host Window Customization](#Host-Window-Customization)
 1. [HTML](#HTML)
-1. [Iceberg/Git](#Iceberg_Git)
+1. [Iceberg/Git](#IcebergGit)
 1. [JSON APIs](#JSON-APIs)
 1. [Launcher](#Launcher)
 1. [Libraries of Interest](#Libraries-of-Interest)
@@ -377,7 +377,14 @@ There are several libraries, including:
 ## Pipeline Idea
 Can we write simple glue code (e.g. a visitor) to generate ZnHtmlOutputStream DSL from an HTML model (e.g. Soup)?
 
-## Iceberg_Git
+## Iceberg/Git
+
+### Syncing a Fork (e.g. on GitHub)
+[From GitHub docs](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/syncing-a-fork) (assumes fork remote is named `origin`, canonical is `upstream`, and we want to sync the `master` branch):
+1. If needed, add remote(s) e.g. `git remote add upstream git@github.com:magritte-metamodel/magritte.git`
+1. `git fetch upstream`
+1. `git merge upstream/master`
+1. `git push origin master`
 
 ### Working on Multiple Features of the Same Project in the Same Image
 Scenario: While working on a feature branch that I've made commits to, I want to commit a fix that's part of an unrelated feature.
