@@ -379,8 +379,14 @@ Can we write simple glue code (e.g. a visitor) to generate ZnHtmlOutputStream DS
 
 ## Iceberg/Git
 
+### Local Repo Diverged
+Let's say you commit via Iceberg, and then find out that there were commits on a remote that you should have fetched first. If there are no conflicts between your local commit and those missed, you can:
+1. Drop to the command line and: `git rebase origin/master` (assuming the remote is named `origin`)
+2. Get Iceberg to realize it's out of sync with the local file repo. One way is to bring up the context menu on the project and then "Extra" -> "Recalculate dirty packages".
+3. Repair repository - choose to discard image changes (don't worry we're not really going to do that). When the preview dialog comes up, select "DO NOT CHECKOUT..." from the dropdown. This will make sure that nothing in the image is changed except Iceberg and the local file repo will be in sync again.
+
 ### Syncing a Fork (e.g. on GitHub)
-[From GitHub docs](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/syncing-a-fork) (assumes fork remote is named `origin`, canonical is `upstream`, and we want to sync the `master` branch):
+If your personal fork is behind the canonical, from GitHub docs](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/syncing-a-fork) (assumes fork remote is named `origin`, canonical is `upstream`, and we want to sync the `master` branch):
 1. If needed, add remote(s) e.g. `git remote add upstream git@github.com:magritte-metamodel/magritte.git`
 1. `git fetch upstream`
 1. `git merge upstream/master`
