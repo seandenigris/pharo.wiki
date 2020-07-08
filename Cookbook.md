@@ -22,7 +22,7 @@
 1. [PDFs](#PDFs)
 1. [Playground Pages](#Playground-Pages)
 1. [Processes, External](#Processes-External)
-1. [Rewriting](#Rewriting)
+1. [Refactoring](#Refactoring)
 1. [Underscore Assignment](#Underscore-Assignment)
 1. [Visualization](#Visualization)
 1. [Web Stacks](#Web-Stacks)
@@ -599,9 +599,13 @@ This gives you total control (at the obvious cost of LOC!). Reasons you may want
 
 1. http://forum.world.st/Running-in-background-with-OSProcess-tp4615534.html
 
-# Rewriting
+# Refactoring
 
-## Examples / Documentation
+- Change the class of an instance (*use with caution*): `MyClass #adoptInstance: anObject` (thanks to Charles Monteiro via Pharo Discord)
+
+## Rewriting
+
+### Examples / Documentation
 Replace all calls to `#deprecated:` to `#deprecated:on:in:` (to fix Pharo Issue 4718):
 ```smalltalk
         RBParseTreeRewriter new
@@ -609,7 +613,7 @@ Replace all calls to `#deprecated:` to `#deprecated:on:in:` (to fix Pharo Issue 
                 with: '``@object deprecated: ``@arg1 on:(''', dateString,  ''') in:(''Pharo', versionNumber asString, ''')'.
 ```
 
-### Semantic Analysis
+#### Semantic Analysis
 Which classes are referenced in this source code?
 ```
 source := 'Object new. String new'.
