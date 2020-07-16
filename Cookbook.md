@@ -12,7 +12,6 @@
 1. [(u)FFI](#uFFI)
 1. [Graphics](#Graphics)
 1. [Host Window Customization](#Host-Window-Customization)
-1. [HTML](#HTML)
 1. [Iceberg/Git](#IcebergGit)
 1. [JSON APIs](#JSON-APIs)
 1. [Launcher](#Launcher)
@@ -28,7 +27,6 @@
 1. [Visualization](#Visualization)
 1. [Web Stacks](#Web-Stacks)
 1. [Wikis (Other of Mine)](#Wikis-other-of-mine)
-1. [XML](#XML)
 1. [Zinc](#Zinc)
 
 # AST
