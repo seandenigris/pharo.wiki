@@ -17,6 +17,7 @@
 1. [JSON APIs](#JSON-APIs)
 1. [Launcher](#Launcher)
 1. [Libraries of Interest](#Libraries-of-Interest)
+1. [Markup (HTML/XML)](#Markup-HTMLXML)
 1. [Metamodel (i.e. Ring)](#Metamodel)
 1. [Parsing](#Parsing)
 1. [PDFs](#PDFs)
@@ -350,49 +351,22 @@ Metacello new
 * Change Title: `DisplayScreen hostWindowTitle: 'Hi there'`
 * Change Icon (Linux-only): `DisplayScreen hostWindowIcon: (FileLocator imageDirectory / 'icon1.ico') fullName.`. For other platforms, you get the cryptic message: `Error: File existing but not found by the VM sorry, try another location...`. Vincent Blondeau explained in the Discord Pharo development channel on 10/20/2019 that he implemented in Linux because that's where he works.
 
-# HTML
+# Iceberg/Git
 
-## Strategies
-
-### Smalltalk DSL
-The advantage of this method is that all work is done in a Smalltalk image, with all the normal advantages
-
-### Template
-The advantage is that you can use standard web dev tools (e.g. Dreamweaver). This is probably more important when you have a team where different members have coding vs. web design responsibilities
-
-## Generation DSL
-
-`ZnHtmlOutputStream` comes standard with Pharo:
-```smalltalk
-ZnHtmlOutputStream streamContents: [ :s |
-	s tag: 'body' attributes: {'width'. '10'} do: [
-		s tag: 'div' attributes: {'style'. 'padding:0px'} with: 'my text' ] ]
-```
-
-## Import
-
-There are several libraries, including:
-- Soup, which is good for HTML that you don't control because it deals gracefully with malformed markup
-
-## Pipeline Idea
-Can we write simple glue code (e.g. a visitor) to generate ZnHtmlOutputStream DSL from an HTML model (e.g. Soup)?
-
-## Iceberg/Git
-
-### Local Repo Diverged
+## Local Repo Diverged
 Let's say you commit via Iceberg, and then find out that there were commits on a remote that you should have fetched first. If there are no conflicts between your local commit and those missed, you can:
 1. Drop to the command line and: `git rebase origin/master` (assuming the remote is named `origin`)
 2. Get Iceberg to realize it's out of sync with the local file repo. One way is to bring up the context menu on the project and then "Extra" -> "Recalculate dirty packages".
 3. Repair repository - choose to discard image changes (don't worry we're not really going to do that). When the preview dialog comes up, select "DO NOT CHECKOUT..." from the dropdown. This will make sure that nothing in the image is changed except Iceberg and the local file repo will be in sync again.
 
-### Syncing a Fork (e.g. on GitHub)
+## Syncing a Fork (e.g. on GitHub)
 If your personal fork is behind the canonical, from [GitHub docs](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/syncing-a-fork) (assumes fork remote is named `origin`, canonical is `upstream`, and we want to sync the `master` branch):
 1. If needed, add remote(s) e.g. `git remote add upstream git@github.com:magritte-metamodel/magritte.git`
 1. `git fetch upstream`
 1. `git merge upstream/master`
 1. `git push origin master`
 
-### Working on Multiple Features of the Same Project in the Same Image
+## Working on Multiple Features of the Same Project in the Same Image
 Scenario: While working on a feature branch that I've made commits to, I want to commit a fix that's part of an unrelated feature.
 Solution: Here's how to submit "just the second fix". NB: for *every* checkout described below, select `DO NOT CHECKOUT ANY PACKAGES` in the preview window:
 1. Checkout the commit on the first issue branch just before work began (i.e. the commit that's already part of the repo)
@@ -428,6 +402,35 @@ officialGroup templatesAndGroups add: (self last copy
 ## Cool (Misc.)
 * [Equality/Hashing](http://smalltalkhub.com/#!/~CAR/ReusableBricks/packages/Equals) via Noury
 * [Iterators](https://github.com/juliendelplanque/Iterators)
+
+# Markup (HTML/XML)
+
+## HTML
+
+### Creation/Generation Strategies
+
+#### Smalltalk DSL
+The advantage of this method is that all work is done in a Smalltalk image, with all the normal advantages. For example, `ZnHtmlOutputStream` comes standard with Pharo:
+```smalltalk
+ZnHtmlOutputStream streamContents: [ :s |
+	s tag: 'body' attributes: {'width'. '10'} do: [
+		s tag: 'div' attributes: {'style'. 'padding:0px'} with: 'my text' ] ]
+```
+
+#### Template
+The advantage is that you can use standard web dev tools (e.g. Dreamweaver). This is probably more important when you have a team where different members have coding vs. web design responsibilities
+
+### Import
+
+There are several libraries, including:
+- Soup, which is good for HTML that you don't control because it deals gracefully with malformed markup.
+- XMLParser and friends.
+
+#### Remove Extraneous Whitespace (i.e. empty nodes)
+- XMLParser: Send `#removeAllFormattingNodes`. See [ML](http://forum.world.st/How-to-get-rid-of-empty-XML-nodes-tt5059684.html) for rationale on why these nodes exist in the first place.
+
+### Pipeline Idea
+Can we write simple glue code (e.g. a visitor) to generate ZnHtmlOutputStream DSL from an HTML model (e.g. Soup)?
 
 # Metamodel
 One can use Ring to work with code that would not load cleanly into a Pharo image (e.g. missing classes). Pavel shared this script on Discord `#general` 12/2/19 @ 1:41pm EDT:
@@ -730,9 +733,6 @@ Metacello new
 - [Magritte3](https://github.com/seandenigris/Magritte3/wiki)
 - [gtoolkit](https://github.com/seandenigris/gtoolkit/wiki)
 - [Calypso](https://github.com/seandenigris/Calypso/wiki)
-
-# XML
-- Removing empty whitespace nodes: Send `#removeAllFormattingNodes`. See [ML](http://forum.world.st/How-to-get-rid-of-empty-XML-nodes-tt5059684.html) for rationale on why these nodes exist in the first place.
 
 # Zinc
 
