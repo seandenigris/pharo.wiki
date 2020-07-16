@@ -423,6 +423,7 @@ The advantage is that you can use standard web dev tools (e.g. Dreamweaver). Thi
 There are several libraries, including:
 - Soup, which is good for HTML that you don't control because it deals gracefully with malformed markup.
 - XMLParser and friends.
+- Here's [a Squeak-Dev ML thread](http://forum.world.st/HTML-parser-again-again-td3018595.html) discussing some options and their tradeoffs.
 
 #### Remove Extraneous Whitespace (i.e. empty nodes)
 - XMLParser: Send `#removeAllFormattingNodes`. See [ML](http://forum.world.st/How-to-get-rid-of-empty-XML-nodes-tt5059684.html) for rationale on why these nodes exist in the first place.
