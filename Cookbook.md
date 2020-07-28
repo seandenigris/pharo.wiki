@@ -23,6 +23,7 @@
 1. [Playground Pages](#Playground-Pages)
 1. [Processes, External](#Processes-External)
 1. [Refactoring](#Refactoring)
+1. [Rich Text](#Rich-Text)
 1. [Underscore Assignment](#Underscore-Assignment)
 1. [Visualization](#Visualization)
 1. [Web Stacks](#Web-Stacks)
@@ -431,6 +432,9 @@ There are several libraries, including:
 ### Pipeline Idea
 Can we write simple glue code (e.g. a visitor) to generate ZnHtmlOutputStream DSL from an HTML model (e.g. Soup)?
 
+## Pillar & Microdown
+Pillar is an extensible rich text model, which includes a markdown syntax. See [here](https://github.com/seandenigris/pharo/wiki/Cookbook#pillar) for more info. [Microdown](https://github.com/pillar-markup/MicroDown) is a subset of Markdown which is parsable into a Pillar model and can be used for rich text class comments.
+
 # Metamodel
 One can use Ring to work with code that would not load cleanly into a Pharo image (e.g. missing classes). Pavel shared this script on Discord `#general` 12/2/19 @ 1:41pm EDT:
 ```smalltalk
@@ -641,6 +645,11 @@ ast allChildren
 - [http://st-www.cs.illinois.edu/users/brant/Refactory/Lint.html via wayback](https://web.archive.org/web/20150611033230/http://st-www.cs.illinois.edu/users/brant/Refactory/Lint.html)
 - http://www.lukas-renggli.ch/blog/ob-rb-3
 - http://www.lukas-renggli.ch/blog/ignoring-lint-rules
+
+# Rich Text
+
+## Pillar
+[Pillar](https://github.com/pillar-markup/pillar-documentation) is a text document model with associated markup syntax. Its primary reason for existence is to have total control, with the usual caveat that some features (e.g. footnotes) may be missing or limited compared to mainstream external libraries. This is described at length [here](http://forum.world.st/why-Pillar-td4868487.html). See [the documentation](https://ci.inria.fr/pharo-contribution/job/EnterprisePharoBook/lastSuccessfulBuild/artifact/book-result/PillarChap/Pillar.html) for more info.
 
 # Underscore Assignment
 
