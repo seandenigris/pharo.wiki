@@ -1,6 +1,5 @@
-FAQ
-- [Why does my image take so long to load?](http://forum.world.st/WorkingSession-log-tp4957187.html)
-
+# FAQ
+1. [Why does my image take so long to load?](http://forum.world.st/WorkingSession-log-tp4957187.html)
 1. [Graphics Mess](#Graphics-Mess)
 1. [Iceberg - Absolute Repo Paths](#Iceberg---Absolute-Repo-Paths)
 1. [OSProcess and OSSubprocess Incompatibility](#OSProcess-and-OSSubprocess-Incompatibility)
