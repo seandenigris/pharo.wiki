@@ -83,8 +83,11 @@ Since there is no Iceberg repo, you don't know what commitish you have loaded
 #### Solution
 1. Add repo for upstream (not fork as above)
 1. Determine commitish loaded (e.g. for Iceberg, look in BaselineOfIDE>>#loadIceberg
-1. Checkout commitish e.g. for release, Iceberg -> Repository -> Right click on committish on left pane -> Checkout tag
-1. When merging, DO NOT LOAD PACKAGES...
+1. Tell Iceberg that the commit above represents what is currently loaded:
+   1. It seems you can now just "Adopt Commit" from within the tool
+   1. If that doesn't work, the "old" way was:
+      1. Checkout commitish e.g. for release, Iceberg -> Repository -> Right click on committish on left pane -> Checkout tag
+      1. When merging, DO NOT LOAD PACKAGES...
 
 Once you have an Iceberg repository with a commitish loaded (even if the head is detached), all paths converge to follow these steps:
 1. Backstop branch (optional): Iceberg -> Repair repository -> create new branch pointing to image commit
