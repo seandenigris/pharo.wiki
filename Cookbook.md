@@ -110,38 +110,17 @@ Once you have an Iceberg repository with a commitish loaded (even if the head is
 
 > For traditional multi-user ORM + SQL database I'd look at P3 from Sven for Postgres with GLORP… And I would probably generate GLORP descriptors from Magritte by default - Stephan Eggermont via Discord #learning-help 10/8/2017
 
-# Data Import/Export
-## Sanitizing Input
-When importing a large amount of data, inconsistencies (e.g. due to manual error) are common. For instance, "all" names are stored as "last name, first name" except that some omit the comma, some are "first name last name", etc. Rather than trying to extend parsers and other input processing machinery to handle every case, it may be easier to map and fix the anomalies first. For example:
-```smalltalk
-cleanNameInput: aString
-	| map |
-	map := { 
-		'Smiiiiith, John' -> 'Smith, John'. "Last name misspelled"
-		'Doe Jr., Jane' -> 'Doe, Jane Jr.'. "generational in a weird place"
-	} asDictionary.
-	^ map at: aString ifPresent: [ :v | v ] ifAbsent: [ aString ]
-```
+# Fuel 
 
-For PetitParser, `#parse:withContext:` seems to be a good sanitation hook:
-```smalltalk
-MyParser >> #parse: aString withContext: context
-	| cleanInput |
-	cleanInput := self cleanInput: aString.
-	^ super parse: cleanInput withContext: context.
-```
-
-## Fuel 
-
-### Migration
+## Migration
 One hurdle is that you can not serialize/materialize between Fuel versions. Thus, if you are migrating from Pharo 5 with Fuel version 1.9.3 to Pharo 6 or 7 with Fuel version 1.9.4, you have two initial options: upgrade Fuel in the source image or downgrade in the target image (or both) until you find a version that works in both images. If the above fails, for example because too many Pharo versions have been released (e.g. porting from Pharo 3 to Pharo 6), you may be able to migrate in steps across several versions (if your project loads in all of them!), but it would probably be easier to use a different library, like STON.
 
-### Upgrading/Downgrading
+## Upgrading/Downgrading
 
-#### Installation
+### Installation
 Varies by Pharo platform. See [here](https://github.com/theseion/Fuel#installation) for options.
 
-#### Pharo Default Fuel Versions
+### Pharo Default Fuel Versions
 
 | Pharo Version | Fuel Default | Known Fuel Loadable |
 | --- | --- | --- |
@@ -150,14 +129,14 @@ Varies by Pharo platform. See [here](https://github.com/theseion/Fuel#installati
 | 7 | 1.9.4 | 3.x |
 | 8 | 3.0.0 | ? |
 
-### Handling Class Renames ([per Mariano](http://forum.world.st/Moving-data-into-new-package-image-version-tp4628820p4628830.html))
+## Handling Class Renames ([per Mariano](http://forum.world.st/Moving-data-into-new-package-image-version-tp4628820p4628830.html))
 ```smalltalk
 materializer
 	migrateClassNamed: pointClassName
 	toClass: pointClass.
 ```
 
-### Blocks (and Use by `SortedCollection`s)
+## Blocks (and Use by `SortedCollection`s)
 The problem with serializing blocks is that they drag in their outerContext, even if the block is clean and doesn't (from the user perspective) need any information from it. If this method's bytecodes have changed, an error will be signaled. For example, (as [I reported on the Pharo ML](http://forum.world.st/Fuel-Error-in-Latest-Launcher-tp5080146.html)):
 ```
 CompiledMethod(Object)>>errorSubscriptBounds: 
@@ -197,7 +176,7 @@ FaAction>>#actionBlock
 				ifFalse: [actionBlock := self compile: action ] ]
 ```
 
-#### Recovering Un-materialize-able Blocks/Methods
+### Recovering Un-materialize-able Blocks/Methods
 If you find yourself in the situation that you have serialized methods which you then can't materialize, maybe this exchange from the Fuel ML will be a starting point to recover your data:
 
 >> Is there any way to hook in during materialization and say, if the
@@ -243,7 +222,7 @@ If you find yourself in the situation that you have serialized methods which you
 
 > In summary, having to deal with closures is cumbersome :). For clean blocks, ignoring the fact that
 
-#### SortedCollections
+### SortedCollections
 The cleanest and easiest way to serialize a `SortedCollection` is to:
 1. Use the default sorting behavior (i.e. `#<=`), which means `#sortBlock` will be nil.
 2. Implement `#<=` on the domain object elements.
@@ -251,7 +230,7 @@ The cleanest and easiest way to serialize a `SortedCollection` is to:
 
 - User report: https://gist.github.com/dassi/9da1aa153635f3df99643149d111021f
 
-## STON
+# STON
 IMHO the main difference with Fuel is that you trade efficiency (plain text vs. binary) for flexibility (portable to Amber, human-readable). 
 ```smalltalk
 "Serialize"
@@ -260,7 +239,7 @@ FileLocator home / 'my_file.ston' writeStreamDo: [ :s | STON put: myData onStrea
 FileLocator home / 'my_file.ston' readStreamDo: [ :s | STON fromStream: s ].
 ```
 
-### SortedCollection Bug?
+## SortedCollection Bug?
 This was [reported on the dev list](http://forum.world.st/STON-SortedCollection-Bug-tt4967138.html). The workaround was to define #<= on the element class to allow materialization, and then reset the sort block:
 ```smalltalk
 aSortedCollection sortBlock: [ :a :b | a start < b start ]
