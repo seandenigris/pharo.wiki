@@ -1,10 +1,8 @@
 # TOC
 
-1. [AST](#AST)
 1. [Commands](#Commands)
 1. [Contributing](#Contributing)
-1. [Databases](#Databases)
-1. [Data Import/Export (Fuel, CSV, etc.)](#Data-ImportExport)
+1. [Fuel](#Fuel)
 1. [Docker](#Docker)
 1. [Email Addresses](#Email-Addresses)
 1. [Encryption](#Encryption)
@@ -29,9 +27,6 @@
 1. [Web Stacks](#Web-Stacks)
 1. [Wikis (Other of Mine)](#Wikis-other-of-mine)
 1. [Zinc](#Zinc)
-
-# AST
-Moved into live in-image PharoWiki in PharoEnhancements
 
 # Commands
 
@@ -93,22 +88,6 @@ Once you have an Iceberg repository with a commitish loaded (even if the head is
 ### References
 - How to Contribute to Pharo (from 2019-07-18 Tech Talk by Marcus Denker https://www.youtube.com/watch?v=90T0OSb_Fuo)
 - 2020-01-23 Tech Talk re external project contributions (https://www.youtube.com/watch?v=-jenQJp5m2U) by Pablo
-
-# Databases
-
-## File-Based
-* SQLite
-  * [The SQLite3 API is very well documented, and the UDBC-SQLite3 project (https://github.com/astares/Pharo-UDBC) is a nice and clean binding to it.](http://forum.world.st/Re-Pharo-users-Digest-Vol-77-Issue-67-tp5104319.html)
-  * https://github.com/juliendelplanque/SQLite3. Here's a usage example [gist](https://gist.github.com/seandenigris/c5b2d2b025b255be1c70a2ace42e19ed).
-* Unqlite via punqlite
-* PostgreSQL - sven wrote a PostgreSQL wire protocol implementation called P3
-* Any SQL DB via UDBC/Garage (e.g. the above, MySQL)
-
-> Glorp which is an ORM works over some of these. Voyage is an OO persistence API whose main backend is mongodb, although i think there is at least one other. - Pierce Ng via Discord #learning-help 10/8/2017
-
-> Let's not forget Gemstone, which is commercial, but free for some limited use. It has all advantages of OOP and Smalltalk, no ORM problems. You can write prepared queries in Smalltalk on Gemstone DB side, which can be optimized (to avoid large memory consumption on client side in Pharo). There is a tool GTConnector? for Pharo which looked nice in presentation. We used Gemstone in my previous job and it was most stable component of entire stack I believe. - David Bajger via Discord #learning-help 10/8/2017
-
-> For traditional multi-user ORM + SQL database I'd look at P3 from Sven for Postgres with GLORP… And I would probably generate GLORP descriptors from Magritte by default - Stephan Eggermont via Discord #learning-help 10/8/2017
 
 # Fuel 
 
