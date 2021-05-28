@@ -1,3 +1,5 @@
+**NB. This wiki is in the process of being migrated to GT.** During this process, sections are removed as they are migrated, but when the migration is complete, they will all be restored here via export.
+
 # TOC
 
 1. [Commands](#Commands)
@@ -6,22 +8,15 @@
 1. [Docker](#Docker)
 1. [Email Addresses](#Email-Addresses)
 1. [Encryption](#Encryption)
-1. [Epicea](#Epicea)
 1. [(u)FFI](#uFFI)
-1. [Graphics](#Graphics)
 1. [Host Window Customization](#Host-Window-Customization)
-1. [Iceberg/Git](#IcebergGit)
 1. [JSON APIs](#JSON-APIs)
-1. [Launcher](#Launcher)
 1. [Libraries of Interest](#Libraries-of-Interest)
 1. [Markup (HTML/XML)](#Markup-HTMLXML)
 1. [Metamodel (i.e. Ring)](#Metamodel)
-1. [Parsing](#Parsing)
 1. [PDFs](#PDFs)
 1. [Playground Pages](#Playground-Pages)
 1. [Processes, External](#Processes-External)
-1. [Refactoring](#Refactoring)
-1. [Rich Text](#Rich-Text)
 1. [Underscore Assignment](#Underscore-Assignment)
 1. [Visualization](#Visualization)
 1. [Web Stacks](#Web-Stacks)
@@ -201,28 +196,9 @@ If you find yourself in the situation that you have serialized methods which you
 
 > In summary, having to deal with closures is cumbersome :). For clean blocks, ignoring the fact that
 
-### SortedCollections
-The cleanest and easiest way to serialize a `SortedCollection` is to:
-1. Use the default sorting behavior (i.e. `#<=`), which means `#sortBlock` will be nil.
-2. Implement `#<=` on the domain object elements.
 ### Misc
 
 - User report: https://gist.github.com/dassi/9da1aa153635f3df99643149d111021f
-
-# STON
-IMHO the main difference with Fuel is that you trade efficiency (plain text vs. binary) for flexibility (portable to Amber, human-readable). 
-```smalltalk
-"Serialize"
-FileLocator home / 'my_file.ston' writeStreamDo: [ :s | STON put: myData onStream: s ].
-"Re-materialize"
-FileLocator home / 'my_file.ston' readStreamDo: [ :s | STON fromStream: s ].
-```
-
-## SortedCollection Bug?
-This was [reported on the dev list](http://forum.world.st/STON-SortedCollection-Bug-tt4967138.html). The workaround was to define #<= on the element class to allow materialization, and then reset the sort block:
-```smalltalk
-aSortedCollection sortBlock: [ :a :b | a start < b start ]
-```
 
 # Docker
 - [Image from Herby Vojčík](https://hub.docker.com/r/herbysk/pharo/)
@@ -253,9 +229,6 @@ MailAddressParser addressesIn: aString
 - http://forum.world.st/How-to-encrypt-a-stream-tt4762022.html
 - http://forum.world.st/ANN-Application-Security-for-your-domains-tt4751274.html
 
-# Epicea
-Currently the UI lacks the ability to search multiple packages at once. Therefore, [Pharo Enhancements](https://github.com/seandenigris/Pharo-Enhancements) has a little utility method: `EpCodeChange allAffectingPackagesNamed: [ :e | e beginsWith: 'Magritte' ]`. See the method comment for more info.
-
 # uFFI
 - [Tradeoffs vs. a plugin per Juan Vuletich on Cuis ML](https://lists.cuis.st/mailman/archives/cuis-dev/2020-May/001736.html)
 
@@ -273,71 +246,12 @@ Research:
 - Inside a struct: http://forum.world.st/FFI-How-to-declare-pointer-to-external-structure-in-fields-tt5116802.html
 - http://forum.world.st/FFI-ByteArrays-Authentic-or-Fabricated-tt5116955.html
 
-# Graphics
-
-## Cutting Edge Experiments
-
-To load the latest Bloc and cool stuff from feenk on top:
-
-1. If using shared repos, sync all local clones below, or DoIt: `IceRepository shareRepositoriesBetweenImages: false`
-2. DoIt:
-```smalltalk
-Metacello new
-   baseline: 'GToolkit';
-   repository: 'github://feenkcom/gtoolkit/src';
-   load.
-
-Metacello new
-   baseline: 'Bloc';
-   repository: 'github://pharo-graphics/Bloc/src';
-   load: #core.
-
-Metacello new
-   baseline: 'BlocTutorials';
-   repository: 'github://pharo-graphics/Tutorials/src';
-   load
-```
-
 # Host Window Customization
 * Change Title: `DisplayScreen hostWindowTitle: 'Hi there'`
 * Change Icon (Linux-only): `DisplayScreen hostWindowIcon: (FileLocator imageDirectory / 'icon1.ico') fullName.`. For other platforms, you get the cryptic message: `Error: File existing but not found by the VM sorry, try another location...`. Vincent Blondeau explained in the Discord Pharo development channel on 10/20/2019 that he implemented in Linux because that's where he works.
 
-# Iceberg/Git
-
-## Local Repo Diverged
-Let's say you commit via Iceberg, and then find out that there were commits on a remote that you should have fetched first. If there are no conflicts between your local commit and those missed, you can:
-1. Drop to the command line and: `git rebase origin/master` (assuming the remote is named `origin`)
-2. Get Iceberg to realize it's out of sync with the local file repo. One way is to bring up the context menu on the project and then "Extra" -> "Recalculate dirty packages".
-3. Repair repository - choose to discard image changes (don't worry we're not really going to do that). When the preview dialog comes up, select "DO NOT CHECKOUT..." from the dropdown. This will make sure that nothing in the image is changed except Iceberg and the local file repo will be in sync again.
-
-## Syncing a Fork (e.g. on GitHub)
-If your personal fork is behind the canonical, from [GitHub docs](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/syncing-a-fork) (assumes fork remote is named `origin`, canonical is `upstream`, and we want to sync the `master` branch):
-1. If needed, add remote(s) e.g. `git remote add upstream git@github.com:magritte-metamodel/magritte.git`
-1. `git fetch upstream`
-1. `git merge upstream/master`
-1. `git push origin master`
-
-## Working on Multiple Features of the Same Project in the Same Image
-Scenario: While working on a feature branch that I've made commits to, I want to commit a fix that's part of an unrelated feature.
-Solution: Here's how to submit "just the second fix". NB: for *every* checkout described below, select `DO NOT CHECKOUT ANY PACKAGES` in the preview window:
-1. Checkout the commit on the first issue branch just before work began (i.e. the commit that's already part of the repo)
-2. Repair detached HEAD state by creating a "new branch from image commit" for the second feature
-3. Commit second feature fix
-4. Checkout the first feature branch. Remember that the second feature fix will now show as uncommitted, so if you want the second fix to remain loaded, when you make further commits to the first feature you'll need to uncheck those changes. 
-5. As needed, switch between feature branches to make additional commits to either feature.
-
 # JSON APIs
 - Here's [a good ML thread on the topic](http://forum.world.st/Best-Practices-for-Adapting-JSON-based-APIs-tp5103452.html)
-
-# Launcher
-
-## Add Template Example (*Hack*)
-```smalltalk
-officialGroup := PharoLauncher new templateRepository roots detect: [ :e | e name = 'Official distributions' ].
-officialGroup templatesAndGroups add: (self last copy 
-	setName: 'GToolkit' url: 'https://github.com/feenkcom/gtoolkit/releases/latest/download/GT.zip' asUrl;
-	yourself)
-```
 
 # Libraries of Interest
 
@@ -417,42 +331,6 @@ r replace: '`@receiver assert: `@arg = `@arg2' with: '`@receiver assert: `@arg e
 (r executeTree: parseTree) ifTrue: [ class compile: parseTree formattedCode classified: method protocol].
 class environment browse.
 ```
-
-# Parsing
-
-## PEG Grammars
-There are apparently at least to syntaxes: the original - and more common - Byran Ford syntax, and Xtreams syntax.
-
-## Converting e.g. ABNF (e.g. from rfc) to PEG
-I described my experience on Pharo Users, both documenting the twists and turns [here](http://forum.world.st/Xtreams-Extending-Bootstrap-tp4902579.html) as well as some more general useful lessons [here](http://forum.world.st/Xtreams-Debugging-Grammars-tp4902581p4903438.html):
-> Two problems I found copy/pasting grammars from standard docs: 
-> - Repititions (*) were prefix instead of postfix 
-> - "\" had to be escaped to "\\" 
-
-> I still wonder about debugging techniques, though. If one was building a grammar from scratch, it might be easy to start with blocks that are constantly working, but the grammar in RFC 5322 is very interwoven. It's hard to see which rules are necessary up front.
-
-## PetitParser(2)
-PetitParser was redesigned by Jan Kurs. Tudor Girba wrote [this thorough explanatory blog post](http://www.humane-assessment.com/blog/introducing-petitparser2/). In summary:
-- Optimization offers 2-5 time speed increase
-- `#asParser` -> `#asPParser` so both lib versions can be loaded simultaneously. Per Tudor: "This transition is needed for parsers that rely on deeper constructs from the original PetitParser, such as concrete names of classes."
-- More understandable because Parsers have been split into Nodes and Visitors.
-- Streams eliminate need to have entire input in memory.
-
-## Xtreams
-VW Library ported to Pharo
-- Repos
-  - http://www.squeaksource.com/Xtreams, from which the Pharo 4 Config Browser loads
-  - https://github.com/seandenigris/Xtreams-Pharo, which is a port of the above to GH, with some additional experiments/improvements/documentation
-  - https://github.com/mkobetic/Xtreams
-  - http://smalltalkhub.com/#!/~juampi/Xtreams/, which claims to be porting Xtreams to "Pharo 6". [Per Juan Pablo Sandoval](http://forum.world.st/Xtreams-Which-Repository-tp4887888p4887923.html):
-> I am working on the repository #2, ~juampi/Xtreams.  It is a temporal fork from the repo #1. 
-
-> At the moment, I was playing with the configuration of Xtreams to avoid the warnings and/or errors during the load on Pharo5. I think it is ok now for Pharo5. 
-
-> The next steps are: 
-> - Updating the code of the repo to latest code in VW. I did my first attempt, but as I am not a Xtreams/VW expert, it is taking more time than I expected. BTW, any suggestion for this step would be appreciated.
-> - Improving the API of Xtreams.
-
 
 # PDFs
 
@@ -556,52 +434,6 @@ This gives you total control (at the obvious cost of LOC!). Reasons you may want
 ```
 
 1. http://forum.world.st/Running-in-background-with-OSProcess-tp4615534.html
-
-# Refactoring
-
-- Change the class of an instance (*use with caution*): `MyClass #adoptInstance: anObject` (thanks to Charles Monteiro via Pharo Discord)
-
-## Rewriting
-
-### Examples / Documentation
-Replace all calls to `#deprecated:` to `#deprecated:on:in:` (to fix Pharo Issue 4718):
-```smalltalk
-        RBParseTreeRewriter new
-                replace: '``@object deprecated: ``@arg1 '
-                with: '``@object deprecated: ``@arg1 on:(''', dateString,  ''') in:(''Pharo', versionNumber asString, ''')'.
-```
-
-#### Semantic Analysis
-Which classes are referenced in this source code?
-```
-source := 'Object new. String new'.
-ast := RBParser parseExpression: source. 
-ast annotateInClass: UndefinedObject. 
-ast allChildren 
- select: [ :each | each isVariable and: [ each variableBinding isLiteralBinding ] ]) 
-     collect: [ :each | each variableBinding binding value ] 
-
-   "--> an OrderedCollection(Object String)" 
-```
-
-- [Scoping](https://gist.github.com/gcotelli/8a6afbbd04809f79aa6fff25674458db)
-- [Statements, Adding](http://forum.world.st/Adding-a-statement-when-rewriting-td4668879.html)
-- Syntax via [refactory.com](https://refactory.com/rewrite-tool/) (includes images, but code poorly formatted) or [U Illinois CS via wayback](https://web.archive.org/web/20150611033245/http://st-www.cs.illinois.edu/users/brant/Refactory/Rewrite.html) (no images, but code formatted better)
-- ML Posts
-  - http://forum.world.st/RB-API-td3781019.html
-  - http://forum.world.st/Classes-referenced-in-code-string-td4244214.html
-  - http://forum.world.st/Adding-a-statement-programmatically-tp4454447p4459879.html
-- I found http://www.refactory.com/tools/refactoring-browser/rewrite-tool to be quite helpful re the basics. 
-- `look in the notes folder inside the ParseTreeRewriter chapter on github.` [per Steph](http://forum.world.st/Rewrite-rules-doc-tp4775759p4775928.html)
-- https://ci.inria.fr/pharo-contribution/job/PharoForTheEnterprise/lastSuccessfulBuild/artifact/RewriteTool/RewriteTool.pier.pdf
-- [http://st-www.cs.illinois.edu/users/brant/Refactory/Lint.html via wayback](https://web.archive.org/web/20150611033230/http://st-www.cs.illinois.edu/users/brant/Refactory/Lint.html)
-- http://www.lukas-renggli.ch/blog/ob-rb-3
-- http://www.lukas-renggli.ch/blog/ignoring-lint-rules
-
-# Rich Text
-
-## Pillar
-[Pillar](https://github.com/pillar-markup/pillar-documentation) is a text document model with associated markup syntax. Its primary reason for existence is to have total control, with the usual caveat that some features (e.g. footnotes) may be missing or limited compared to mainstream external libraries. This is described at length [here](http://forum.world.st/why-Pillar-td4868487.html). See [the documentation](https://ci.inria.fr/pharo-contribution/job/EnterprisePharoBook/lastSuccessfulBuild/artifact/book-result/PillarChap/Pillar.html) for more info.
 
 # Underscore Assignment
 
